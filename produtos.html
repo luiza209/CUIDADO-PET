@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>
+      window["__codeletBootstrap__"] = JSON.parse(
+        '{"A":"A","B":"20150707-23-1943d6c"}',
+      );
+    </script>
+    <script
+      src="/_sdk/f432b76fb310b513.telemetry_sdk.js"
+      integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="
+    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuidado Pet</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .heading-font {
+        font-family: "Fraunces", serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      h1, h3, h4, h5, h6 {
+        color: rgb(255, 255, 255);
+        font: bold;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 32px;
+      }
+
+      h2 {
+        color: rgb(14, 13, 13);
+        font: bold;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 32px;
+      }
+
+      p {
+        font-weight: 400;
+        font-style: normal;
+        font-size: 16px;
+        color: rgb(87, 83, 78);
+      }
+
+      .btn-container {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      /* Inicio da formatação dos produtos em destaque */
+      .produto-card {
+        display: flex;
+        align-items: flex-start; /* Alinha os itens no topo */
+        gap: 20px; /* Espaço entre a imagem e o texto */
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .produto-card img {
+        width: 200px; /* Define um tamanho fixo para a imagem */
+        height: auto;
+        border-radius: 5px;
+      }   
+
+      .produto-info {
+        flex: 1; /* Ocupa o espaço restante */
+      }   
+      /* Fim da formatação dos produtos em destaque */
+
+      .product {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+        .product img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+      .category-filter {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .category-filter button {
+        border: 1px solid rgba(180, 83, 9, 0.25);
+        background: white;
+        color: rgb(41, 37, 36);
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 600;
+      }
+
+      .category-filter button.active,
+      .category-filter button:hover {
+        background: rgb(245, 158, 11);
+        border-color: rgb(245, 158, 11);
+        color: white;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .product-card-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .product-card-content h3 {
+        font-size: 1.1rem;
+        margin: 0;
+        color: rgb(41, 37, 36);
+      }
+
+      .product-card-content p {
+        margin: 0;
+        color: rgb(87, 83, 78);
+        line-height: 1.5;
+      }
+
+      .product-features {
+        list-style: disc;
+        margin: 8px 0 0 18px;
+        padding: 0;
+        color: rgb(87, 83, 78);
+        font-size: 0.95rem;
+      }
+
+      .product-features li {
+        margin-bottom: 6px;
+      }
+
+      .product-footer {
+        margin-top: auto;
+        display: grid;
+        gap: 8px;
+      }
+
+      .product-footer .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: rgb(41, 37, 36);
+      }
+
+      .product-footer button {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .buy-now {
+        background: rgb(180, 83, 9);
+        color: white;
+      }
+
+      .add-cart {
+        background: #f7ede9;
+        color: rgb(41, 37, 36);
+      }
+
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        z-index: 9999;
+      }
+
+      .cart-modal {
+        width: min(100%, 520px);
+        background: white;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+      }
+
+      .cart-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .cart-close,
+      .cart-checkout {
+        border: none;
+        border-radius: 999px;
+        padding: 10px 18px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .cart-close {
+        background: #f3f3f3;
+        color: rgb(41, 37, 36);
+      }
+
+      .cart-checkout {
+        width: 100%;
+        margin-top: 16px;
+        background: rgb(245, 158, 11);
+        color: white;
+      }
+
+      .cart-items {
+        max-height: 340px;
+        overflow-y: auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .cart-item {
+        padding: 14px;
+        border-radius: 16px;
+        background: #f9f6f3;
+        display: grid;
+        gap: 6px;
+      }
+
+      .cart-item strong {
+        display: block;
+        color: rgb(41, 37, 36);
+      }
+
+      .cart-item-controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .cart-item-controls button {
+        background: #fff;
+        color: rgb(41, 37, 36);
+        border: 1px solid rgba(180, 83, 9, 0.2);
+        border-radius: 999px;
+        padding: 6px 12px;
+      }
+
+      .cart-summary {
+        margin-top: 18px;
+        display: grid;
+        gap: 8px;
+        font-weight: 600;
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: rgba(41, 37, 36, 0.95);
+        color: white;
+        z-index: 10000;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 0 20px;
+        background: #eeb8d7;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        padding: 30px 60px;
+      }
+
+      button:hover {
+        background: #eeb8d7;
+      }
+
+    .hidden {
+        display: none;
+    }
+
+      #confirmacao {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 15px;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 8px;
+        display: none;
+      }
+
+      .submenu {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        padding: 10px 0;
+        z-index: 1000;
+      }
+
+      .submenu li {
+        list-style: none;
+      }
+
+      .submenu li a {
+        display: block;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: #333;
+      }
+
+      .submenu li a:hover {
+        background-color: #f0f0f0;
+      }
+
+      .submenu.ativo {
+        display: block;
+      }
+
+      .form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+      }
+
+      input,
+      select,
+      textarea {
+        margin-top: 4px;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+    <script
+      src="/_sdk/0b3af1c300e720aa.resizing_sdk.js"
+      type="text/javascript"
+      integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="
+    ></script>
+  </head>
+  <body
+    data-template-id="__page-root"
+    class="w-full min-h-screen"
+    style="background: rgb(255, 250, 245)"
+  >
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur z-50 shadow-sm">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <span
+          data-template-id="nav-logo"
+          class="canva-text heading-font text-xl font-bold"
+          style="
+            color: rgb(180, 83, 9);
+            font-weight: 700;
+            font-style: normal;
+            font-size: 16px;
+          "
+          >🐾 Cuidado Pet</span
+        >
+          <a href="index.html" class="hover:text-amber-600 transition"
+            >Início</a
+          >
+          <a href="hotelzinho.html" class="hover:text-amber-600 transition"
+            >Hotelzinho</a
+          >
+          <a href="agendamento.html" class="hover:text-amber-600 transition">Agendamento</a>
+          <a href="perfil.html" class="hover:text-amber-600 transition">Perfil</a>
+          <a href="#cart" class="hover:text-amber-600 transition" onclick="openCart()">
+            <span id="cart-count">0</span> itens
+          </a>
+        </div>
+        
+      </div>
+    </nav>
+    <div id="cart-modal-overlay" class="cart-overlay hidden" onclick="closeCart(event)">
+      <div class="cart-modal" onclick="event.stopPropagation()">
+        <div class="cart-modal-header">
+          <h2>🛒 Seu Carrinho</h2>
+          <button class="cart-close" onclick="closeCart()">Fechar</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+          <div>
+            <span>Total itens:</span>
+            <strong id="cart-count-modal">0</strong>
+          </div>
+          <div>
+            <span>Frete total:</span>
+            <strong>R$ <span id="cart-shipping">0.00</span></strong>
+          </div>
+          <div>
+            <span>Total compra:</span>
+            <strong>R$ <span id="modal-total">0.00</span></strong>
+          </div>
+        </div>
+        <button class="cart-checkout" onclick="checkoutCart()">Finalizar Compra</button>
+      </div>
+    </div>
+    <!-- Hero -->
+    <header
+      class="relative w-full pt-20"
+      style="min-height: calc(80 * min(var(--vh, 1vh), 1vh))"
+    >
+      <img
+        data-template-id="hero-img"
+        class="canva-image absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+        src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920"
+        alt="Adorable golden retriever puppies sitting in a field of flowers, enjoying a sunny day."
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"
+      ></div>
+      <div
+        class="relative z-10 flex flex-col justify-center h-full min-h-[inherit] max-w-6xl mx-auto px-6"
+      >
+        <h1
+          data-template-id="hero-title"
+          class="canva-text heading-font text-white text-4xl md:text-6xl max-w-lg"
+        >
+          Amor e cuidado para o seu melhor amigo
+        </h1>
+        <p
+          data-template-id="hero-subtitle"
+          class="canva-text text-white/90 mt-4 max-w-md text-lg"
+          style="
+            color: rgb(255, 255, 255);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+          "
+        >
+          Produtos, serviços e muito carinho para cães, gatos, peixes e mais.
+          Tudo em um só lugar!
+        </p>
+        <div class="hero-buttons" style="display: inline-flex; gap: 14px; flex-wrap: wrap; margin-top: 32px;">
+          <a
+            href="#contato"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Fale Conosco</a
+          >
+          <a
+            href="produtos.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Explorar Produtos</a
+          >
+        </div>
+      </div>
+    </header>
+    <header class="w-full h-[420px]" style="background-color: #c7c7c6">
+      <div
+        class="w-full h-full flex flex-col justify-center items-center"
+        id="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          role="button"
+          tabindex="0"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <br />
+        <span class="text-white font-medium">Rua Ficticia, Recide - PE</span>
+
+        <div class="bg-orange-600 px-4 py-1 rounded-lg mt-5" id="date-span">
+          <span class="text-white font-medium">Dom á Dom - 08:00 as 23:00</span>
+          <br />
+        </div>
+      </div>
+    </header>
+    <br />
+    <main>
+      
+      <!-- Produtos em Destaque -->
+      <section id="produtos-destaque"
+        data-template-id="products-section"
+        class="canva-section py-20 px-6"
+        style="background: rgb(240, 220, 141)">
+        <h2 data-template-id="products-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            ">Produtos em Destaque</h2>
+        <div class="grid sm:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div class="produto-card">
+            <img src="images/DESTAQUES/Tigelas duplas para animais de estimação.jpg" alt="Tigelas duplas para animais">
+            <div class="produto-info">
+              <h3>Tigelas Duplas para Animais</h3>
+              <p>Conjunto com tigelas para água e ração em aço inoxidável.</p>
+              <p class="price">R$ 89,90</p>
+              <p>Frete: R$ 12,00</p>
+              <ul class="product-features">
+                <li>Ideal para cães e gatos</li>
+                <li>Material durável e fácil de limpar</li>
+                <li>Base antiderrapante</li>
+              </ul>
+              <div class="product-footer">
+                <button class="buy-now" onclick="buyNow('Tigelas Duplas para Animais', 89.90, 12)">Comprar Agora</button>
+                <button class="add-cart" onclick="addToCart('Tigelas Duplas para Animais', 89.90, 12)">Continuar Comprando</button>
+              </div>
+            </div>
+          </div>
+          <div class="produto-card">
+            <img src="images/DESTAQUES/Almofada premium para assento de carro para cães - gatos com bolsa suspensa.jpg" alt="Almofada premium para assento de carro para cães/gatos">
+            <div class="produto-info">
+              <h3>Almofada Premium para Assento</h3>
+              <p>Assento para carro com capa à prova d'água para maior conforto.</p>
+              <p class="price">R$ 99,90</p>
+              <p>Frete: R$ 15,00</p>
+              <ul class="product-features">
+                <li>Protege o banco do carro</li>
+                <li>Fácil de instalar e limpar</li>
+                <li>Compatível com cães e gatos</li>
+              </ul>
+              <div class="product-footer">
+                <button class="buy-now" onclick="buyNow('Almofada Premium para Assento', 99.90, 15)">Comprar Agora</button>
+                <button class="add-cart" onclick="addToCart('Almofada Premium para Assento', 99.90, 15)">Continuar Comprando</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="produtos"
+        data-template-id="products-section"
+        class="canva-section py-20 px-6"
+        style="background: rgb(254, 243, 199)"
+      >
+        <div class="max-w-6xl mx-auto">
+          <h2
+            data-template-id="products-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Nossos Produtos
+          </h2>
+          <div id="category-buttons" class="category-filter"></div>
+          <div id="product-list" class="grid gap-8 lg:grid-cols-3"></div>
+        </div>
+      </section>
+      <!-- Serviços -->
+      <section id="servicos" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+          <h2
+            data-template-id="services-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Serviços
+          </h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              data-template-id="svc-1"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-1-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/19145882/pexels-photo-19145882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="A small dog being professionally groomed in a pet spa setting, receiving a bath."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-1-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Banho &amp; Tosa
+                </h3>
+                <p
+                  data-template-id="svc-1-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Banho relaxante e tosa profissional com carinho.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-2"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-2-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/6235241/pexels-photo-6235241.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="A vet in blue scrubs performs a checkup on a dog using a stethoscope."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-2-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Veterinário
+                </h3>
+                <p
+                  data-template-id="svc-2-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Consultas, vacinas e exames com veterinários experientes.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Hotel &amp; Creche
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Hospedagem segura e divertida enquanto você viaja.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Contato -->
+      <section id="contato" class="py-20 px-6">
+        <div class="max-w-2xl mx-auto">
+          <h2
+            data-template-id="contact-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-8"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Entre em Contato
+          </h2>
+          <form id="contact-form" class="space-y-5">
+            <div>
+              <label
+                data-template-id="label-name"
+                class="canva-text block mb-1 font-medium"
+                for="c-name"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Seu Nome</label
+              >
+              <input
+                id="c-name"
+                type="text"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+              />
+            </div>
+            <div>
+              <label
+                data-template-id="label-email"
+                class="canva-text block mb-1 font-medium"
+                for="c-email"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Seu E-mail</label
+              >
+              <input
+                id="c-email"
+                type="email"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+              />
+            </div>
+            <div>
+              <label
+                data-template-id="label-message"
+                class="canva-text block mb-1 font-medium"
+                for="c-msg"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Mensagem</label
+              >
+              <textarea
+                id="c-msg"
+                rows="4"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none resize-none"
+              ></textarea>
+            </div>
+            <button
+              data-template-id="contact-btn"
+              type="submit"
+              class="canva-button w-full py-3 rounded-full font-semibold text-lg shadow hover:scale-[1.02] transition-transform"
+              style="
+                background: rgb(180, 83, 9);
+                color: rgb(255, 255, 255);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Enviar Mensagem
+            </button>
+            <p
+              id="form-success"
+              class="hidden text-green-600 text-center font-medium"
+            >
+              Mensagem enviada com sucesso! 🐾
+            </p>
+            <p
+              id="form-error"
+              class="hidden text-red-600 text-center font-medium"
+            >
+              Erro ao enviar. Tente novamente.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      data-template-id="footer-section"
+      class="canva-footer py-8 px-6"
+      style="background: rgb(41, 37, 36)"
+    >
+      <div class="max-w-6xl mx-auto text-center">
+        <p
+          data-template-id="footer-text"
+          class="canva-text text-sm"
+          style="
+            color: rgb(214, 211, 209);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+          "
+        >
+          © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
+        </p>
+      </div>
+    </footer>
+    <script
+      src="/_sdk/0754dd8df9d57b49.editing_sdk.js"
+      integrity="sha512-yvKoMK4Ofz067LVljR1M05H+IiYMlPeB85tq/r60nkBNxvzYXf2rquTC3ObXq4eufSZVQ6Z6qWfK1GFj0HTO4w=="
+    ></script>
+    <script src="js/submenu.js"></script>
+    <script src="js/adote-script.js"></script>
+    <script src="js/planos.js"></script>
+    <script src="js/produtos.js"></script>
+    <script
+      src="/_sdk/0179d719c431a79e.data_sdk.js"
+      integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
+    ></script>
+    <script>
+      lucide.createIcons();
+
+      // Data SDK init (write-only)
+      const handler = { onDataChanged() {} };
+      window.dataSdk.init(handler);
+
+      const form = document.getElementById("contact-form");
+      const btn = form.querySelector('[data-template-id="contact-btn"]');
+      const successMsg = document.getElementById("form-success");
+      const errorMsg = document.getElementById("form-error");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        successMsg.classList.add("hidden");
+        errorMsg.classList.add("hidden");
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+
+        const result = await window.dataSdk.create({
+          name: document.getElementById("c-name").value.trim(),
+          email: document.getElementById("c-email").value.trim(),
+          message: document.getElementById("c-msg").value.trim(),
+          submitted_at: new Date().toISOString(),
+        });
+
+        btn.disabled = false;
+        btn.style.opacity = "1";
+
+        if (result.isOk) {
+          successMsg.classList.remove("hidden");
+          form.reset();
+        } else {
+          errorMsg.classList.remove("hidden");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a17b511e54143221',t:'MTc4MzQ3NDE1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

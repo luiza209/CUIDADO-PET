@@ -1,0 +1,2314 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>
+      window["__codeletBootstrap__"] = JSON.parse(
+        '{"A":"A","B":"20150707-23-1943d6c"}',
+      );
+    </script>
+    <script
+      src="/_sdk/f432b76fb310b513.telemetry_sdk.js"
+      integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="
+    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuidado Pet</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      /* Iní­cio do carousel fotos */
+      .carousel-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        min-height: 460px;
+        margin: auto;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      }
+
+      .carousel {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .slide {
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+      }
+
+      .caption {
+        width: 100%;
+        padding: 12px;
+        font-weight: bold;
+        background: #fff;
+      }
+
+      .slide img {
+        display: block;
+        width: 100%;
+        height: 350px;
+        object-fit: contain; /* Força as imagens mantem o mesmo tamanho */
+        background: #fff;
+        transition: transform 0.3s;
+      }
+
+      .slide img:hover {
+        transform: scale(1.03);
+      }
+
+      .caption {
+        padding: 10px;
+        background: #f8f8f8;
+        margin: 0;
+        font-weight: bold;
+      }
+
+      .prev,
+      .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .prev {
+        left: 12px;
+      }
+
+      .next {
+        right: 12px;
+      }
+
+      .prev:hover,
+      .next:hover {
+        background: #f59e0b;
+      }
+      /* Fim do carousel fotos */
+
+      .heading-font {
+        font-family: "Fraunces", serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: rgb(255, 255, 255);
+        font-weight: 700;
+        font-style: normal;
+        font-size: 32px;
+      }
+
+      p {
+        align-items: center;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 16px;
+      }
+
+      .btn-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+        margin-top: 20px;
+      }
+
+      .btn-container button {
+        margin: 0;
+      }
+
+      .canva-card select,
+      select {
+        display: block;
+        width: min(100%, 320px);
+        margin: 0 auto 20px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #fff;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 0 20px;
+        background: #eeb8d7;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        padding: 30px 60px;
+      }
+
+      button:hover {
+        background: #eeb8d7;
+      }
+
+      #confirmacao {
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 15px;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 8px;
+        display: none;
+      }
+
+      .submenu {
+        display: none;
+        position: absolute;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        padding: 10px 0;
+        z-index: 1000;
+      }
+
+      .submenu li {
+        list-style: none;
+      }
+
+      .submenu li a {
+        display: block;
+        padding: 10px 20px;
+        text-decoration: none;
+        color: #333;
+      }
+
+      .submenu li a:hover {
+        background-color: #f0f0f0;
+      }
+
+      .submenu.ativo {
+        display: block;
+      }
+
+      .profile-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid transparent;
+        border-radius: 9999px;
+        padding: 0.55rem 0.9rem;
+        background: rgba(255, 255, 255, 0.94);
+        color: #111;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .profile-btn:hover {
+        background: #f59e0b;
+        color: #111;
+      }
+
+      .profile-btn.logged:hover {
+        background: #fde68a;
+      }
+
+      .profile-icon {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: #f8fafc;
+        color: #111;
+        font-size: 1rem;
+      }
+
+      .profile-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        min-width: 180px;
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        padding: 0.25rem 0;
+        z-index: 1000;
+      }
+
+      .profile-dropdown.show {
+        display: block;
+      }
+
+      .profile-dropdown li {
+        list-style: none;
+      }
+
+      .profile-dropdown a,
+      .profile-dropdown button {
+        width: 100%;
+        display: block;
+        text-align: left;
+        padding: 10px 14px;
+        color: #111;
+        text-decoration: none;
+        background: transparent;
+        border: none;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .profile-dropdown a:hover,
+      .profile-dropdown button:hover {
+        background: #f8f4e8;
+      }
+
+      .profile-name {
+        font-weight: 700;
+      }
+
+      .form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: bold;
+      }
+
+      input,
+      select,
+      textarea {
+        margin-top: 4px;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+    <script
+      src="/_sdk/0b3af1c300e720aa.resizing_sdk.js"
+      type="text/javascript"
+      integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="
+    ></script>
+  </head>
+  <body
+    data-template-id="__page-root"
+    class="w-full min-h-screen"
+    style="background: rgb(255, 250, 245)"
+  >
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur z-50 shadow-sm">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <span
+          data-template-id="nav-logo"
+          class="canva-text heading-font text-xl font-bold"
+          style="
+            color: rgb(180, 83, 9);
+            font-weight: 700;
+            font-style: normal;
+            font-size: 16px;
+          "
+          >🐾 Cuidado Pet</span
+        >
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#sobre" class="hover:text-amber-600 transition">Sobre</a>
+          <a href="#planos" class="hover:text-amber-600 transition">Planos</a>
+          <a href="#produtos" class="hover:text-amber-600 transition"
+            >Produtos</a
+          >
+          <a href="#servicos" class="hover:text-amber-600 transition"
+            >Serviços</a
+          >
+          <a href="#doacao" class="hover:text-amber-600 transition">Adoção</a>
+          <a href="#contato" class="hover:text-amber-600 transition">Contato</a>
+          <div class="relative">
+            <button id="profileButton" class="profile-btn" type="button">
+              <span class="profile-icon">👤</span>
+              <span id="profileName" class="profile-name">Entrar</span>
+            </button>
+            <ul
+              id="profileDropdown"
+              class="profile-dropdown"
+              aria-label="Menu de perfil"
+            >
+              <li id="profileLinkItem"><a href="perfil.html">Meu Perfil</a></li>
+              <li id="loginLinkItem"><a href="cadastro.html">Login</a></li>
+              <li id="signupLinkItem"><a href="cadastro.html">Cadastro</a></li>
+              <li id="logoutLinkItem"><button type="button">Sair</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero -->
+    <header
+      class="relative w-full pt-20"
+      style="min-height: calc(80 * min(var(--vh, 1vh), 1vh))"
+    >
+      <img
+        data-template-id="hero-img"
+        class="canva-image absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+        src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920"
+        alt="Adorable golden retriever puppies sitting in a field of flowers, enjoying a sunny day."
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"
+      ></div>
+      <div
+        class="relative z-10 flex flex-col justify-center h-full min-h-[inherit] max-w-6xl mx-auto px-6"
+      >
+        <h1
+          data-template-id="hero-title"
+          class="canva-text heading-font text-white text-4xl md:text-6xl max-w-lg"
+        >
+          Amor e cuidado para o seu melhor amigo
+        </h1>
+        <p
+          data-template-id="hero-subtitle"
+          class="canva-text text-white/90 mt-4 max-w-md text-lg"
+          style="
+            color: rgb(255, 255, 255);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+            text-align: justify;
+          "
+        >
+          Do banho à clínica médica, de alimentos a acessórios. Cuidado
+          holístico para cães, gatos, aves, répteis e mais — com o carinho e a
+          precisão que cada espécie exige. Produtos, serviços e muito carinho
+          para cães, gatos, peixes e mais. Tudo em um só lugar!
+        </p>
+        <div
+          class="hero-buttons"
+          style="
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+          "
+        >
+          <a
+            href="agendamento.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Agendamento</a
+          >
+          <a
+            href="#contato"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Fale Conosco</a
+          >
+          <a
+            href="produtos.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Explorar Produtos</a
+          >
+        </div>
+      </div>
+    </header>
+    <div class="line-space"></div>
+    <header class="w-full h-[420px]" style="background-color: #c7c7c6">
+      <div
+        class="w-full h-full flex flex-col justify-center items-center"
+        id="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        role="button"
+        tabindex="0"
+      >
+        <div
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          role="button"
+          tabindex="0"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="line-space"></div>
+        <div class="btn-container">
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="produtos.html">Nossos Produtos</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="agendamento.html">Agendamento</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="hotelzinho.html">Holtelzinho</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            class="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="animais.html">Pets para adoção</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            class="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="perfil.html">Perfil</a></li>
+              </ul></strong
+            >
+          </button>
+        </div>
+        <div class="line-space"></div>
+
+        <div class="carousel-container">
+          <button class="prev">&#10094;</button>
+          <div class="carousel">
+            <div class="slide">
+              <p class="caption">Petshop Cuidado Pet</p>
+              <img src="images/ESPAÇO-PETSHOP/0.png" alt="Recepção principal" />
+            </div>
+            <div class="slide">
+              <p class="caption">Recepção Principal - Petshop Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Recepção1.png"
+                alt="Recepção de banho e tosa"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Recepção de espera Banho e Tosa.</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Recepção2.png"
+                alt="Recepção de espera Banho e Tosa"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Recepção Ala Cirúrgica.</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Recepção3.png"
+                alt="Recepção Ala Cirúrgica"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Consultório veterinário.</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Consultório1.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">
+                Consultório veterinário Cuidado Pet - Tecnologia e inovação para
+                seu pet
+              </p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Consultório2.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Sala 1 de Espera Cirúgica Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/SalaEsperaCirúrgica1.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Sala 2 de Espera Cirúgica Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/SalaEsperaCirúrgica2.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Sala 1 de Recuperação Cirúgica Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/SalaRecuperação1.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Sala 2 de Recuperação Cirúgica Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/SalaRecuperação2.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Creche Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Creche1.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Creche Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Creche2.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Creche Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Creche3.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">
+                Creche Cuidado Pet - divertido para socializção dos pets
+              </p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Creche4.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Farmácia Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/FarmáciaPet1.png"
+                alt="Loja de produtos"
+              />
+            </div>
+
+            <div class="slide">
+              <p class="caption">Farmácia Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/FarmáciaPet2.png"
+                alt="Loja de produtos"
+              />
+            </div>
+
+            <div class="slide">
+              <p class="caption">Farmácia Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/FarmáciaPet3.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Farmácia Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/FarmáciaPet4.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Loja Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Loja-Acessórios.png"
+                alt="Lojadeprodutos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Loja Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Loja-ColeirasGuias.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Loja Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Loja-HigieneCasinhas.png"
+                alt="Loja de produtos"
+              />
+            </div>
+            <div class="slide">
+              <p class="caption">Loja Cuidado Pet</p>
+              <img
+                src="images/ESPAÇO-PETSHOP/Loja-Rações.png"
+                alt="Loja de produtos"
+              />
+            </div>
+          </div>
+          <button class="next">&#10095;</button>
+          <div class="line-space"></div>
+        </div>
+        <div class="line-space"></div>
+      </div>
+    </header>
+    <div class="line-space"></div>
+
+    <main>
+      <!-- Sobre -->
+      <section id="sobre" class="py-20 px-6">
+        <div class="line-space"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <img
+            data-template-id="about-img"
+            class="canva-image rounded-2xl shadow-xl w-full h-80 object-cover"
+            loading="lazy"
+            src="images/animals-planos.png"
+            alt="Petshop completo mostrando o prédio externo e áreas internas, incluindo produtos de higiene para pets, alimentos, brinquedos de lazer, sala de espera acolhedora, área de creche para animais e hotelzinho."
+          />
+          <div>
+            <h2
+              data-template-id="about-title"
+              class="canva-text heading-font text-3xl font-bold"
+              style="
+                color: rgb(41, 37, 36);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 24px;
+              "
+            >
+              Sobre Nós
+            </h2>
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+            >
+              Há mais de 10 anos cuidando dos pets de Recife com amor, dedicação
+              e profissionalismo. Nossa equipe é apaixonada por animais e
+              oferece o melhor em nutrição, saúde e bem-estar.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Produtos -->
+      <section
+        id="produtos"
+        data-template-id="products-section"
+        class="canva-section py-20 px-6"
+        style="background: rgb(254, 243, 199)"
+      >
+        <div class="max-w-6xl mx-auto">
+          <h2
+            data-template-id="products-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Nossos Produtos
+          </h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              data-template-id="prod-1"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-1-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/8473516/pexels-photo-8473516.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="An overhead shot of dog food in a white bowl placed on a wooden floor"
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-1-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Rações Premium
+                </h3>
+                <p
+                  data-template-id="prod-1-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Nutrição completa para cães e gatos de todas as idades.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="prod-2"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-2-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/1436139/pexels-photo-1436139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Cute wet puppy in bathtub looking up during bath time."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-2-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Higiene & Banho
+                </h3>
+                <p
+                  data-template-id="prod-2-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Shampoos, condicionadores e acessórios para o banho perfeito.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="prod-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/16684384/pexels-photo-16684384.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Cute puppy lying comfortably in a soft, warm dog bed."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Camas & Conforto
+                </h3>
+                <p
+                  data-template-id="prod-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Caminhas macias e aconchegantes para o descanso do seu pet.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="prod-4"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-4-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/2156311/pexels-photo-2156311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Close-up of a vivid blue discus fish swimming in a serene freshwater setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-4-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Aquários & Peixes
+                </h3>
+                <p
+                  data-template-id="prod-4-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Aquários decorados e peixes tropicais coloridos.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="prod-5"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-5-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/5482828/pexels-photo-5482828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Spotted Dalmatian dog eating from a metal bowl indoors on a wooden floor."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-5-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Comedouros
+                </h3>
+                <p
+                  data-template-id="prod-5-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Comedouros e bebedouros em inox e cerâmica.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="prod-6"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="prod-6-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/7368228/pexels-photo-7368228.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Cheerful dog standing in a wooden doghouse on a sunny day outdoors."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="prod-6-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Casinhas
+                </h3>
+                <p
+                  data-template-id="prod-6-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Casinhas de madeira resistentes para o quintal.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p style="line-height: 1.6; margin-bottom: 20px; text-align: center">
+            Venha conhecer mais detalhadamente os nossos produtos!
+            <strong><a href="produtos.html">Clique aqui</a></strong>
+          </p>
+        </div>
+      </section>
+      <!-- Serviços -->
+      <section id="servicos" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+          <h2
+            data-template-id="services-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Serviços
+          </h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              data-template-id="svc-1"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-1-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/19145882/pexels-photo-19145882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="A small dog being professionally groomed in a pet spa setting, receiving a bath."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-1-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Banho & Tosa
+                </h3>
+                <p
+                  data-template-id="svc-1-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Banho relaxante e tosa profissional com carinho.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-2"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-2-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/6235241/pexels-photo-6235241.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="A vet in blue scrubs performs a checkup on a dog using a stethoscope."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-2-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Veterinário
+                </h3>
+                <p
+                  data-template-id="svc-2-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Consultas, vacinas e exames com veterinários experientes.
+                </p>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(41, 37, 36);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Hotel & Creche
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(120, 113, 108);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Hospedagem segura e divertida enquanto você viaja.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Planos Pet -->
+      <section id="planos" class="py-20 px-6 bg-pink-200">
+        <div class="max-w-6xl mx-auto rgb(241, 150, 200)">
+          <h2
+            data-template-id="services-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-12"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Nossos Planos Pet
+          </h2>
+          <div class="line-space"></div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              data-template-id="svc-1"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-1-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos1.png"
+                alt="A small dog being professionally groomed in a pet spa setting, receiving a bath."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-1-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Plano Básico
+                </h3>
+                <p
+                  data-template-id="svc-1-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    text-align: justify;
+                  "
+                >
+                  Banho e tosa simples, as mensalidades são mensais (desconto de
+                  2% em compras nos produtos sinalizados para esse plano).
+                  Descontos em atendimentos veterionario e serviços, assim como
+                  sorteios de prêmios.
+                </p>
+              </div>
+              <div
+                style="
+                  margin-bottom: 30px;
+                  font: white bold;
+                  text-align: center;
+                "
+                class="preco"
+              >
+                R$ 49,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (a vista)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-2"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-2-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos2.png"
+                alt="A vet in blue scrubs performs a checkup on a dog using a stethoscope."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-2-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Plano Premium
+                </h3>
+                <p
+                  data-template-id="svc-2-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                    text-align: justify;
+                  "
+                >
+                  Banho, tosa e hidratação (mensalidade a cada três meses). Os
+                  melhores descontos em atendimentos veterionário e serviços,
+                  assim como sorteios de prêmios.
+                </p>
+              </div>
+              <div
+                class="preco"
+                style="margin-bottom: 30px; font: white; text-align: center"
+              >
+                R$ 79,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white bold">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a  vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (a vista)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos3.png"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                    text-align: justify;
+                  "
+                >
+                  Plano Fideliza Simples
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    text-align: justify;
+                  "
+                >
+                  Plano de fidelização de pacotes 1 banho por mês, 1 tosa por
+                  mês e transporte (buscamos o seu pet). Além de possuir os
+                  melhores descontos em produtos, atendimentos veterionário e
+                  serviços, como também sorteios de prêmios.
+                </p>
+              </div>
+              <div
+                class="preco"
+                style="margin-bottom: 30px; font: white; text-align: center"
+              >
+                R$ 149,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white bold">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (a vista)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos4.png"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Plano VIP Fideliza
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                    text-align: justify;
+                  "
+                >
+                  Plano de fidelização de pacotes 2 banho por mês, 1 tosa por
+                  mês, 1 hidratação por mês e transporte (buscamos e deixamos o
+                  seu pet). Esse plano não incluir garantia de vaga na creche ou
+                  no Holtelzinho, assim como em caso de cancelamento é
+                  adicionado uma taxa por cancelamento, caso não seja cancelada
+                  em 72h antes do horário de entrada do animal.
+                </p>
+              </div>
+              <div
+                class="preco"
+                style="margin-bottom: 30px; font: white; text-align: center"
+              >
+                R$ 179,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white bold">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (a vista)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos5.png"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Plano Hotelzinho
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                    text-align: justify;
+                  "
+                >
+                  O plano garante hospedagem no hotelzinho e na Creche Cuidado
+                  Pet. Descontos exclusivos no banho, na tosa, na hidratação e o
+                  garante transporte de pet gratuito. E descontos especiais em
+                  produtos selecionados mensalmente. Necessário a realização de
+                  reserva (online ou presencial) em até 48h antes da data da
+                  entrada do pet seja para o hotelzinho ou para a Creche.
+                </p>
+              </div>
+              <div
+                class="preco"
+                style="margin-bottom: 30px; font: white; text-align: center"
+              >
+                R$ 169,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white bold">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (a vista)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+            <div
+              data-template-id="svc-3"
+              class="canva-card rounded-2xl overflow-hidden shadow-lg"
+              style="background: rgb(255, 255, 255)"
+            >
+              <img
+                data-template-id="svc-3-img"
+                class="canva-image w-full h-48 object-cover"
+                loading="lazy"
+                src="images/animals-planos6.png"
+                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
+              />
+              <div class="p-5">
+                <h3
+                  data-template-id="svc-3-name"
+                  class="canva-text font-bold text-lg"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Plano VIP Hotelzinho
+                </h3>
+                <p
+                  data-template-id="svc-3-desc"
+                  class="canva-text text-sm mt-1"
+                  style="
+                    color: rgb(7, 7, 7);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                    text-align: justify;
+                  "
+                >
+                  Este plano dar direito a aos serviços: banho premium
+                  préagendado, tosa, hidratação e transporte. Descontos
+                  especiais em produtos selecionado pensando especialmente no
+                  bem-estar do seu pet e a sua comodidade. Como também o uso do
+                  hotelzinho & Creche com reserva (online ou presencial). Em
+                  caso de cancelamento, não é incluido taxa por cancelamento.
+                </p>
+              </div>
+              <div
+                class="preco"
+                style="margin-bottom: 30px; font: white; text-align: center"
+              >
+                R$ 129,90
+              </div>
+              <select onchange="mostrarPagamento(this)">
+                <option value="" style="margin-bottom: 30px; font: white bold">
+                  Formas de pagamento
+                </option>
+                <option
+                  value="pix"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  PIX a  vista
+                </option>
+
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de crédito (1x sem juros)
+                </option>
+                <option
+                  value="cartao"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Cartão de débito (1x sem juros)
+                </option>
+                <option
+                  value="dinheiro"
+                  style="margin-bottom: 30px; font: white bold"
+                >
+                  Dinheiro
+                </option>
+              </select>
+              <div class="line-space"></div>
+              <div class="btn-container">
+                <button
+                  id="btnDoar"
+                  style="
+                    background: #eeb8d7;
+                    color: rgb(14, 13, 13);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                  "
+                >
+                  <strong>Aderir ao Plano</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doação e Adoção-->
+      <section
+        id="doacao"
+        data-template-id="donation-section"
+        class="canva-section py-20 px-6"
+        style="background: rgb(236, 253, 245)"
+      >
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2
+              data-template-id="donation-title"
+              class="canva-text heading-font text-3xl font-bold"
+              style="
+                color: rgb(6, 95, 70);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 24px;
+              "
+            >
+              Adote um Amigo
+            </h2>
+            <p
+              data-template-id="donation-text"
+              class="canva-text mt-4 leading-relaxed"
+              style="
+                color: rgb(55, 65, 81);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Temos vários peludinhos esperando um lar. Venha conhecer nossos
+              resgatados e dê a eles uma segunda chance. A adoção é gratuita e
+              inclui vacinas e castração.
+            </p>
+          </div>
+          <img
+            data-template-id="donation-img"
+            class="canva-image rounded-2xl shadow-xl w-full h-80 object-cover"
+            loading="lazy"
+            src="https://images.pexels.com/photos/1378849/pexels-photo-1378849.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+            alt="A woman lovingly cuddles her Shih Tzu puppy, wrapped in a warm blanket outdoors."
+          />
+        </div>
+        <div class="line-space"></div>
+        <div class="btn-container">
+          <button
+            id="btnAdotar"
+            style="
+              background: #eeb8d7;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong>Adote um Pet</strong>
+          </button>
+          <button
+            id="btnDoar"
+            style="
+              background: #eeb8d7;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong>Doe um Pet</strong>
+          </button>
+        </div>
+
+        <!-- Formulário de Adoção -->
+        <form id="formAdocao" class="form hidden">
+          <h2 style="align-items: center; color: black; font: bold">
+            <strong>Formulário para Adotar um Pet</strong>
+          </h2>
+
+          <label
+            >Nome completo:
+            <input type="text" id="adotNome" required />
+          </label>
+
+          <label
+            >Idade:
+            <input type="number" id="adotIdade" min="18" required />
+          </label>
+
+          <label
+            >Telefone:
+            <input type="tel" id="adotTelefone" required />
+          </label>
+
+          <label
+            >E-mail:
+            <input type="email" id="adotEmail" required />
+          </label>
+
+          <label
+            >Você possui outros animais?
+            <select id="adotOutros" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">não</option>
+            </select>
+          </label>
+
+          <label
+            >Tipo de animal:
+            <select id="adotAnimal" required>
+              <option value="">Selecione</option>
+              <option value="cachorro">Cachorro</option>
+              <option value="chinchila">Chinchila</option>
+              <option value="cobra">Cobra</option>
+              <option value="colho">Coelho</option>
+              <option value="coruja">Coruja</option>
+              <option value="gato">Gato</option>
+              <option value="furao">Furão</option>
+              <option value="hamster">Hamster</option>
+              <option value="gerbil">Gerbil</option>
+              <option value="passarinho">Passarinho</option>
+              <option value="peixe">Peixe</option>
+              <option value="porquinho">Porquinho da Índia</option>
+            </select>
+          </label>
+
+          <label
+            >O seu animal está com a vacinação em dia?
+            <select id="adotVacinacao" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">não</option>
+            </select>
+          </label>
+
+          <label
+            >O seu animal convive bem com outros animais?
+            <select id="adotOutrosAnimais" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">não</option>
+            </select>
+          </label>
+
+          <label
+            >Tipo de moradia:
+            <select id="adotMoradia" required>
+              <option value="">Selecione</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+            </select>
+          </label>
+
+          <label
+            >Motivo para Adoção:
+            <textarea id="adotMotivo" rows="3" required></textarea>
+          </label>
+
+          <label
+            >Compromete-se com os cuidados (vacinas, alimentação, higiene)?
+            <select id="adotCompromisso" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">não</option>
+            </select>
+          </label>
+
+          <button type="submit">Enviar Formulário</button>
+        </form>
+
+        <!-- Formulário de Doação -->
+        <form id="formDoacao" class="form hidden">
+          <h2 style="align-items: center">
+            <strong>Formulário para Doar um Pet</strong>
+          </h2>
+
+          <label
+            >Seu nome:
+            <input type="text" id="doaNome" required />
+          </label>
+
+          <label
+            >Nome do animal:
+            <input type="text" id="doaPetNome" required />
+          </label>
+
+          <label
+            >Telefone:
+            <input type="tel" id="doaTelefone" required />
+          </label>
+
+          <label
+            >E-mail:
+            <input type="email" id="doaEmail" required />
+          </label>
+
+          <label
+            >EspÃ©cie:
+            <select id="doaEspecie" required>
+              <option value="">Selecione</option>
+              <option value="cachorro">Cachorro</option>
+              <option value="chinchila">Chinchila</option>
+              <option value="cobra">Cobra</option>
+              <option value="colho">Coelho</option>
+              <option value="coruja">Coruja</option>
+              <option value="gato">Gato</option>
+              <option value="furao">Furão</option>
+              <option value="hamster">Hamster</option>
+              <option value="gerbil">Gerbil</option>
+              <option value="passarinho">Passarinho</option>
+              <option value="peixe">Peixe</option>
+              <option value="porquinho">Porquinho da Índia</option>
+            </select>
+          </label>
+
+          <label
+            >Foto do animal que será doado:
+            <input type="file" id="doaFotoPet" accept="image/*" />
+          </label>
+
+          <label
+            >Idade aproximada do animal:
+            <input type="text" id="doaIdadePet" required />
+          </label>
+
+          <label
+            >O animal possui histórico de doenças?
+            <select id="doaDoencas" required>
+              <option value="">Selecione</option>
+              <option value="sim">Sim</option>
+              <option value="nao">não</option>
+            </select>
+          </label>
+
+          <p style="align-items: center; font: 4px">
+            Ao doar um animal, Você está tomando uma decisão responsável e
+            altruísta. não deixe o animal sozinho. não será gerado nenhum gasto
+            adicional para Você. Apenas será responsavel em deixar o animal que
+            será doado em uma de nossas lojas, que o resto nós resolvemos.
+          </p>
+          <label
+            >Motivo da Doação:
+            <textarea id="doaMotivo" rows="3" required></textarea>
+          </label>
+
+          <button type="submit">Enviar Formulário</button>
+        </form>
+      </section>
+      <!-- Contato -->
+      <section id="contato" class="py-20 px-6">
+        <div class="max-w-2xl mx-auto">
+          <h2
+            data-template-id="contact-title"
+            class="canva-text heading-font text-3xl font-bold text-center mb-8"
+            style="
+              color: rgb(41, 37, 36);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 24px;
+            "
+          >
+            Entre em Contato
+          </h2>
+          <form id="contact-form" class="space-y-5">
+            <div>
+              <label
+                data-template-id="label-name"
+                class="canva-text block mb-1 font-medium"
+                for="c-name"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Seu Nome</label
+              >
+              <input
+                id="c-name"
+                type="text"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+              />
+            </div>
+            <div>
+              <label
+                data-template-id="label-email"
+                class="canva-text block mb-1 font-medium"
+                for="c-email"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Seu E-mail</label
+              >
+              <input
+                id="c-email"
+                type="email"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+              />
+            </div>
+            <div>
+              <label
+                data-template-id="label-message"
+                class="canva-text block mb-1 font-medium"
+                for="c-msg"
+                style="
+                  color: rgb(41, 37, 36);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Mensagem</label
+              >
+              <textarea
+                id="c-msg"
+                rows="4"
+                required=""
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none resize-none"
+              ></textarea>
+            </div>
+            <button
+              data-template-id="contact-btn"
+              type="submit"
+              class="canva-button w-full py-3 rounded-full font-semibold text-lg shadow hover:scale-[1.02] transition-transform"
+              style="
+                background: rgb(180, 83, 9);
+                color: rgb(255, 255, 255);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Enviar Mensagem
+            </button>
+            <p
+              id="form-success"
+              class="hidden text-green-600 text-center font-medium"
+            >
+              Mensagem enviada com sucesso!
+            </p>
+            <p
+              id="form-error"
+              class="hidden text-red-600 text-center font-medium"
+            >
+              Erro ao enviar. Tente novamente.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      data-template-id="footer-section"
+      class="canva-footer py-8 px-6"
+      style="background: rgb(41, 37, 36)"
+    >
+      <div class="max-w-6xl mx-auto text-center">
+        <p
+          data-template-id="footer-text"
+          class="canva-text text-sm"
+          style="
+            color: rgb(214, 211, 209);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+          "
+        >
+          © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
+        </p>
+      </div>
+    </footer>
+    <script
+      src="/_sdk/0754dd8df9d57b49.editing_sdk.js"
+      integrity="sha512-yvKoMK4Ofz067LVljR1M05H+IiYMlPeB85tq/r60nkBNxvzYXf2rquTC3ObXq4eufSZVQ6Z6qWfK1GFj0HTO4w=="
+    ></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/submenu.js"></script>
+    <script src="js/adote-script.js"></script>
+    <script src="js/planos.js"></script>
+    <script
+      src="/_sdk/0179d719c431a79e.data_sdk.js"
+      integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
+    ></script>
+    <script>
+      lucide.createIcons();
+
+      // Data SDK init (write-only)
+      const handler = { onDataChanged() {} };
+      window.dataSdk.init(handler);
+
+      const form = document.getElementById("contact-form");
+      const btn = form.querySelector('[data-template-id="contact-btn"]');
+      const successMsg = document.getElementById("form-success");
+      const errorMsg = document.getElementById("form-error");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        successMsg.classList.add("hidden");
+        errorMsg.classList.add("hidden");
+        btn.disabled = true;
+        btn.style.opacity = "0.6";
+
+        const result = await window.dataSdk.create({
+          name: document.getElementById("c-name").value.trim(),
+          email: document.getElementById("c-email").value.trim(),
+          message: document.getElementById("c-msg").value.trim(),
+          submitted_at: new Date().toISOString(),
+        });
+
+        btn.disabled = false;
+        btn.style.opacity = "1";
+
+        if (result.isOk) {
+          successMsg.classList.remove("hidden");
+          form.reset();
+        } else {
+          errorMsg.classList.remove("hidden");
+        }
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a17b511e54143221',t:'MTc4MzQ3NDE1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+    <script>
+      function getCurrentUser() {
+        const stored = localStorage.getItem("usuarioLogado");
+        return stored ? JSON.parse(stored) : null;
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const profileButton = document.getElementById("profileButton");
+        const profileDropdown = document.getElementById("profileDropdown");
+        const profileName = document.getElementById("profileName");
+        const profileLinkItem = document.getElementById("profileLinkItem");
+        const loginLinkItem = document.getElementById("loginLinkItem");
+        const signupLinkItem = document.getElementById("signupLinkItem");
+        const logoutLinkItem = document.getElementById("logoutLinkItem");
+
+        const usuario = getCurrentUser();
+
+        if (usuario && usuario.nome) {
+          const firstName = usuario.nome.split(" ")[0];
+          profileName.textContent = firstName;
+          profileButton.classList.add("logged");
+          profileLinkItem.style.display = "block";
+          loginLinkItem.style.display = "none";
+          signupLinkItem.style.display = "none";
+          logoutLinkItem.style.display = "block";
+        } else {
+          profileName.textContent = "Entrar";
+          profileButton.classList.remove("logged");
+          profileLinkItem.style.display = "none";
+          loginLinkItem.style.display = "block";
+          signupLinkItem.style.display = "block";
+          logoutLinkItem.style.display = "none";
+        }
+
+        profileButton.addEventListener("click", function (event) {
+          event.stopPropagation();
+          profileDropdown.classList.toggle("show");
+        });
+
+        logoutLinkItem.addEventListener("click", function () {
+          localStorage.removeItem("usuarioLogado");
+          location.reload();
+        });
+
+        document.addEventListener("click", function () {
+          profileDropdown.classList.remove("show");
+        });
+      });
+    </script>
+  </body>
+</html>
