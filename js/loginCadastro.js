@@ -108,3 +108,20 @@ function login() {
     msg.classList.add("error");
   }
 }
+
+// Garantir conta de teste para desenvolvimento
+(function ensureTestUser() {
+  try {
+    const testEmail = "teste209@gmail.com";
+    const testPass = "123@456";
+    const testNome = "Usuário Teste";
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    if (!usuarios.find((u) => u.email === testEmail)) {
+      usuarios.push({ nome: testNome, email: testEmail, senha: testPass });
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      console.info("Usuário de teste criado:", testEmail);
+    }
+  } catch (e) {
+    console.warn("Não foi possível criar usuário de teste", e);
+  }
+})();

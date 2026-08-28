@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>
+      window["__codeletBootstrap__"] = JSON.parse(
+        '{"A":"A","B":"20150707-23-1943d6c"}',
+      );
+    </script>
+    <script
+      src="/_sdk/f432b76fb310b513.telemetry_sdk.js"
+      integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="
+    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendamento Veterinário Online - Cuidado Pet</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+        * {
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: "DM Sans", sans-serif;
+        }
+
+        .heading-font {
+          font-family: "Fraunces", serif;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        h1 {
+          color: rgb(255, 255, 255);
+          font-weight: 700;
+          font-style: normal;
+          font-size: 32px;
+        }
+
+        p {
+          font-weight: 400;
+          font-style: normal;
+          font-size: 16px;
+          color: rgb(87, 83, 78);
+        }
+
+        .btn-container {
+          text-align: center;
+          margin-bottom: 30px;
+        }
+
+        button {
+          padding: 10px 20px;
+          margin: 0 20px;
+          background: #eeb8d7;
+          color: #fff;
+          border: none;
+          cursor: pointer;
+          border-radius: 6px;
+          padding: 30px 60px;
+        }
+
+        button:hover {
+          background: #eeb8d7;
+        }
+
+        main {
+          max-width: 600px;
+          margin: 20px auto;
+          background: white;
+          padding: 20px;
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .agendar-btn {
+          display: inline-block;
+          background: #f59e0b; /* laranja */
+          color: #fff;
+          font-weight: bold;
+          padding: 10px 18px;
+          border-radius: 8px;
+          text-decoration: none;
+          transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .agendar-btn:hover {
+          background: #d97706; /* tom mais escuro */
+          transform: scale(1.05);
+        }
+        .agendamentos {
+          margin-top: 20px;
+        }
+
+        .agendamento-item {
+          background: #e9f5f4;
+          padding: 10px;
+          border-radius: 5px;
+          margin-bottom: 10px;
+        }
+
+        .agendamento-item > * + * {
+          margin-top: 8px;
+        }
+
+         #calendar {
+          max-width: 900px;
+          margin: 40px auto;
+        }
+
+        /* Campos extras escondidos por padrão */
+        #tipoConsultaContainer,
+        #tipoBanhoTosaContainer {
+          display: none;
+        }
+
+        .submenu {
+          display: none;
+          position: absolute;
+          background-color: #fff;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          border-radius: 6px;
+          padding: 10px 0;
+          z-index: 1000;
+        }
+
+        .submenu li {
+          list-style: none;
+        }
+
+        .submenu li a {
+          display: block;
+          padding: 10px 20px;
+          text-decoration: none;
+          color: #333;
+        }
+
+        .submenu li a:hover {
+          background-color: #f0f0f0;
+        }
+
+        .submenu.ativo {
+          display: block;
+        }
+
+        .form {
+          background: #fff;
+          padding: 20px;
+          border-radius: 8px;
+          max-width: 500px;
+          margin: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        #formAgendamento label,
+        #formAgendamento input,
+        #formAgendamento select,
+        #formAgendamento textarea,
+        #formAgendamento button {
+          margin-bottom: 16px;
+          max-width: 600px;
+          margin: 20px auto;
+          padding: 20px;
+          background:#fffaf0;
+          border-radius:12px;
+          box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        label {
+          display: block;
+          margin-top: 15px;
+          flex-direction: column;
+          font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+          width: 100%;/
+          margin-top: 4px;
+          padding: 8px;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+        }
+
+        button {
+        margin-top: 20px;
+        background: #f59e0b;
+        color: #fff;
+        font-weight: bold;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #d97706;
+      }
+
+        .hidden {
+          display: none;
+        }
+    </style>
+    <script
+      src="/_sdk/0b3af1c300e720aa.resizing_sdk.js"
+      type="text/javascript"
+      integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="
+    ></script>
+  </head>
+  <body
+    id="topo"
+    data-template-id="__page-root"
+    class="w-full min-h-screen"
+    style="background: rgb(255, 250, 245)"
+  >
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur z-50 shadow-sm">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <span
+          data-template-id="nav-logo"
+          class="canva-text heading-font text-xl font-bold"
+          style="
+            color: rgb(180, 83, 9);
+            font-weight: 700;
+            font-style: normal;
+            font-size: 16px;
+          "
+          >🐾 Cuidado Pet</span
+        >
+        <div class="hidden md:flex gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-amber-600 transition"
+            >Voltar Página Inicial</a
+          ><a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
+          >
+          <a href="produtos.html" class="hover:text-amber-600 transition"
+            >Produtos</a
+          >
+          <a href="animais.html" class="hover:text-amber-600 transition"
+            >Animais para adoção</a
+          >
+          <a href="sobre.html" class="hover:text-amber-600 transition">Sobre</a>
+          <a
+            href="carrinho-compras.html"
+            class="hover:text-amber-600 transition"
+          >
+            <span id="cart-count">0</span> itens
+          </a>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero -->
+    <header
+      class="relative w-full pt-20"
+      style="min-height: calc(80 * min(var(--vh, 1vh), 1vh))"
+    >
+      <img
+        data-template-id="hero-img"
+        class="canva-image absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+        src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920"
+        alt="Adorable golden retriever puppies sitting in a field of flowers, enjoying a sunny day."
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"
+      ></div>
+      <div
+        class="relative z-10 flex flex-col justify-center h-full min-h-[inherit] max-w-6xl mx-auto px-6"
+      >
+        <h1
+          data-template-id="hero-title"
+          class="canva-text heading-font text-white text-4xl md:text-6xl max-w-lg"
+        >
+          Amor e cuidado para o seu melhor amigo
+        </h1>
+        <p
+          data-template-id="hero-subtitle"
+          class="canva-text text-white/90 mt-4 max-w-md text-lg"
+          style="
+            color: rgb(255, 255, 255);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+          "
+        >
+          Produtos, serviços e muito carinho para cães, gatos, peixes e mais.
+          Tudo em um só lugar!
+        </p>
+
+        <div
+          class="hero-buttons"
+          style="
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+          "
+        >
+          <a
+            href="#contato"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Fale Conosco</a
+          >
+          <a
+            href="produtos.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Explorar Produtos</a
+          >
+        </div>
+      </div>
+    </header>
+    <header class="w-full h-[420px]" style="background-color: #c7c7c6">
+      <div
+        class="w-full h-full flex flex-col justify-center items-center"
+        id="hamburger"
+        aria-label="Menu"
+        aria-expanded="false"
+        role="button"
+        tabindex="0"
+      >
+        <div class="btn-container">
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="index.html">Início</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            class="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="produtos.html">Nossos Produtos</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="hotelzinho.html">Holtelzinho</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            id="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="animais.html">Pets para adoção</a></li>
+              </ul></strong
+            >
+          </button>
+          <button
+            class="btnAdotar"
+            style="
+              background: rgb(245, 158, 11);
+              font: bold;
+              color: #fff;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            <strong
+              ><ul>
+                <li><a href="perfil.html">Perfil</a></li>
+              </ul></strong
+            >
+          </button>
+        </div>
+
+        <span class="text-white font-medium">Rua Ficticia, Recide - PE</span>
+
+        <div class="bg-orange-600 px-4 py-1 rounded-lg mt-5" id="date-span">
+          <span class="text-white font-medium">Dom á Dom - 08:00 as 23:00</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1 style="text-align: center; color: #b45309">
+        Calendário de Agendamentos
+      </h1>
+      <div id="calendar"></div>
+
+      <!-- Formulário de Agendamento -->
+      <form id="formAgendamento">
+        <label for="profissional">Profissional</label>
+        <input type="text" id="profissional" name="profissional" readonly />
+
+        <label for="data">Data:</label>
+        <input type="date" id="data" required />
+
+        <label for="hora">Hora:</label>
+        <select id="hora" required>
+          <option value="">Selecione...</option>
+          <option value="08:00">08:00</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="16:00">17:00</option>
+        </select>
+
+        <label for="nomeDono">Nome do Dono:</label>
+        <input type="text" id="nomeDono" required />
+        <label for="endereco">Endereço:</label>
+        <input type="text" id="endereco" required />
+        <label
+          >Telefone:
+          <input type="tel" id="Telefone" required />
+        </label>
+        <label
+          >E-mail:
+          <input type="email" id="Email" required />
+        </label>
+        <label for="nomePet">Nome do Pet:</label>
+        <input type="text" id="nomePet" required />
+        <label for="idade">Idade:</label>
+        <input type="number" id="idade" required />
+        <label>
+          <select id="Animal" required>
+            <option value="">Tamanho do Animal</option>
+            <option value="pequeno">Pequeno</option>
+            <option value="medio">Médio</option>
+            <option value="grande">Grande</option>
+          </select>
+        </label>
+        <label>
+          <select id="Animal" required>
+            <option value="">Tipo de animal</option>
+            <option value="cachorro">Cachorro</option>
+            <option value="cavalo">Cavalo</option>
+            <option value="chinchila">Chinchila</option>
+            <option value="cobra">Cobra</option>
+            <option value="colho">Coelho</option>
+            <option value="coruja">Coruja</option>
+            <option value="gato">Gato</option>
+            <option value="furao">Furão</option>
+            <option value="hamster">Hamster</option>
+            <option value="furao">Furão</option>
+            <option value="gerbil">Gerbil</option>
+            <option value="passarinho">Passarinho</option>
+            <option value="peixe">Peixe</option>
+            <option value="porquinho">Porquinho da Índia</option>
+          </select>
+        </label>
+        <label
+          >O seu animal está com a vacinação em dia?
+          <select id="Vacinacao" required>
+            <option value="">Selecione</option>
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+          </select>
+        </label>
+        <label
+          >O seu animal convive bem com outros animais?
+          <select id="OutrosAnimais" required>
+            <option value="">Selecione</option>
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+          </select>
+        </label>
+        <label
+          >O animal possui histórico de doenças ou alergias?
+          <select id="Doencas" required>
+            <option value="">Selecione</option>
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+          </select>
+        </label>
+        <label
+          >Se marcou sim, relate brevemente aqui o histórico de doenças:
+          <textarea id="Motivo" rows="3" required></textarea>
+        </label>
+        <label
+          >O pet faz uso de algum medicamemto? Qual?
+          <textarea id="Medicamento" rows="3" required></textarea>
+        </label>
+        <label for="servico">Serviço:</label>
+        <select id="servico" required>
+          <option value="">Selecione...</option>
+          <option value="Consulta">Consulta</option>
+          <option value="Atendimento Veterinário">
+            Atendimento Veterinário
+          </option>
+          <option value="Banho">Banho</option>
+          <option value="Tosa">Tosa</option>
+          <option value="Banho e Tosa">Banho e Tosa</option>
+        </select>
+
+        <!-- Campo extra que só aparece se for "Consulta" -->
+        <div id="tipoConsultaContainer">
+          <label for="tipoConsulta">Tipo de Consulta:</label>
+          <select id="tipoConsulta">
+            <option value="">Selecione...</option>
+            <option value="Primeira Consulta">Primeira Consulta</option>
+            <option value="Retorno">Retorno</option>
+          </select>
+        </div>
+
+        <!-- Campo extra para tipo de banho/tosa -->
+        <div id="tipoBanhoTosaContainer">
+          <label for="tipoBanhoTosa">Tipo de Serviço:</label>
+          <select id="tipoBanhoTosa">
+            <option value="">Selecione...</option>
+            <option value="Banho Simples">Banho Simples</option>
+            <option value="Banho Medicamentoso">Banho Medicamentoso</option>
+            <option value="Tosa Higiênica">Tosa Higiênica</option>
+            <option value="Tosa Completa">Tosa Completa</option>
+          </select>
+        </div>
+
+        <div
+          id="agendamento-msg"
+          class="field-error hidden"
+          style="margin-bottom: 8px"
+        ></div>
+        <button type="submit">Agendar</button>
+      </form>
+
+      <div class="agendamentos" id="listaAgendamentos">
+        <h2>Agendamentos</h2>
+        <!-- Lista de agendamentos será inserida aqui -->
+      </div>
+    </main>
+
+    <!-- Contato -->
+    <section id="contato" class="py-20 px-6">
+      <div class="max-w-2xl mx-auto">
+        <h2
+          data-template-id="contact-title"
+          class="canva-text heading-font text-3xl font-bold text-center mb-8"
+          style="
+            color: rgb(41, 37, 36);
+            font-weight: 700;
+            font-style: normal;
+            font-size: 24px;
+          "
+        >
+          Entre em Contato
+        </h2>
+        <form id="contact-form" class="space-y-5">
+          <div>
+            <label
+              data-template-id="label-name"
+              class="canva-text block mb-1 font-medium"
+              for="c-name"
+              style="
+                color: rgb(41, 37, 36);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+              >Seu Nome</label
+            >
+            <input
+              id="c-name"
+              type="text"
+              required=""
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+            />
+          </div>
+          <div>
+            <label
+              data-template-id="label-email"
+              class="canva-text block mb-1 font-medium"
+              for="c-email"
+              style="
+                color: rgb(41, 37, 36);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Seu E-mail</label
+            >
+            <input
+              id="c-email"
+              type="email"
+              required=""
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none"
+            />
+          </div>
+          <div>
+            <label
+              data-template-id="label-message"
+              class="canva-text block mb-1 font-medium"
+              for="c-msg"
+              style="
+                color: rgb(41, 37, 36);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+              >Mensagem</label
+            >
+            <textarea
+              id="c-msg"
+              rows="4"
+              required=""
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none resize-none"
+            ></textarea>
+          </div>
+          <button
+            data-template-id="contact-btn"
+            type="submit"
+            class="canva-button w-full py-3 rounded-full font-semibold text-lg shadow hover:scale-[1.02] transition-transform"
+            style="
+              background: rgb(180, 83, 9);
+              color: rgb(255, 255, 255);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+          >
+            Enviar Mensagem
+          </button>
+          <p
+            id="form-success"
+            class="hidden text-green-600 text-center font-medium"
+          >
+            Mensagem enviada com sucesso! 🐾
+          </p>
+          <p
+            id="form-error"
+            class="hidden text-red-600 text-center font-medium"
+          >
+            Erro ao enviar. Tente novamente.
+          </p>
+        </form>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer
+      data-template-id="footer-section"
+      class="canva-footer py-8 px-6"
+      style="background: rgb(41, 37, 36)"
+    >
+      <div class="max-w-6xl mx-auto text-center">
+        <p
+          data-template-id="footer-text"
+          class="canva-text text-sm"
+          style="
+            color: rgb(214, 211, 209);
+            font-weight: 400;
+            font-style: normal;
+            font-size: 16px;
+          "
+        >
+          © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
+        </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: rgb(214, 211, 209);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script
+      src="/_sdk/0754dd8df9d57b49.editing_sdk.js"
+      integrity="sha512-yvKoMK4Ofz067LVljR1M05H+IiYMlPeB85tq/r60nkBNxvzYXf2rquTC3ObXq4eufSZVQ6Z6qWfK1GFj0HTO4w=="
+    ></script>
+    <script src="js/submenu.js"></script>
+    <script
+      src="/_sdk/0179d719c431a79e.data_sdk.js"
+      integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
+    ></script>
+    <script src="js/agendamento.js"></script>
+    <script src="js/adote.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var calendarEl = document.getElementById("calendar");
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "timeGridWeek",
+          slotMinTime: "08:00:00",
+          slotMaxTime: "18:00:00",
+          weekends: true,
+          locale: "pt-br",
+          selectable: true,
+          events: [
+            {
+              title: "Consulta - Dra. Ana Souza",
+              start: "2026-08-19T09:00:00",
+              end: "2026-08-19T10:00:00",
+              color: "#3b82f6",
+            },
+            {
+              title: "Cirurgia - Dra. Júlia Mendes",
+              start: "2026-08-21T14:00:00",
+              end: "2026-08-21T16:00:00",
+              color: "#dc2626",
+            },
+            {
+              title: "Emergência",
+              start: "2026-08-23T08:00:00",
+              end: "2026-08-23T23:00:00",
+              color: "#f59e0b",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-12-24",
+              allDay: true,
+              color: "#000000",
+            },
+          ],
+          dateClick: function (info) {
+            // Preenche automaticamente o formulário
+            document.getElementById("data").value = info.dateStr.split("T")[0];
+            document.getElementById("hora").value = info.dateStr.split("T")[1]
+              ? info.dateStr.split("T")[1].substring(0, 5)
+              : "";
+            document.getElementById("profissional").value = "Disponível"; // pode ser ajustado conforme agenda do médico
+          },
+        });
+        calendar.render();
+
+        // Exemplo de envio do formulário
+        document
+          .getElementById("formAgendamento")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert(
+              "Agendamento confirmado para " +
+                document.getElementById("data").value +
+                " às " +
+                document.getElementById("hora").value +
+                " com " +
+                document.getElementById("profissional").value,
+            );
+          });
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        var calendarEl = document.getElementById("calendar");
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: "timeGridWeek",
+          slotMinTime: "08:00:00",
+          slotMaxTime: "18:00:00",
+          weekends: true,
+          locale: "pt-br",
+          events: [
+            // Consultas
+            {
+              title: "Consulta - Dra. Ana Souza",
+              start: "2026-08-19T09:00:00",
+              end: "2026-08-19T10:00:00",
+              color: "#3b82f6",
+            },
+            {
+              title: "Retorno Consulta - Dr. Carlos Lima",
+              start: "2026-08-20T11:00:00",
+              end: "2026-08-20T12:00:00",
+              color: "#2563eb",
+            },
+
+            // Cirurgias
+            {
+              title: "Cirurgia - Dra. Júlia Mendes",
+              start: "2026-08-21T14:00:00",
+              end: "2026-08-21T16:00:00",
+              color: "#dc2626",
+            },
+            {
+              title: "Retorno Cirurgia - Dra. Júlia Mendes",
+              start: "2026-08-22T10:00:00",
+              end: "2026-08-22T11:00:00",
+              color: "#ef4444",
+            },
+
+            // Emergências (domingo a domingo até 23h)
+            {
+              title: "Emergência",
+              start: "2026-08-23T08:00:00",
+              end: "2026-08-23T23:00:00",
+              color: "#f59e0b",
+            },
+
+            // Folgas dos veterinários (exemplo: Ana folga terça e quinta)
+            {
+              title: "Folga Dra. Ana Souza",
+              start: "2026-08-20",
+              allDay: true,
+              color: "#9ca3af",
+            },
+            {
+              title: "Folga Dra. Ana Souza",
+              start: "2026-08-22",
+              allDay: true,
+              color: "#9ca3af",
+            },
+
+            // Fechado para balanço
+            {
+              title: "Petshop Fechado",
+              start: "2026-12-24",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-12-31",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2027-01-01",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-03-06",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-06-24",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-07-16",
+              allDay: true,
+              color: "#000000",
+            },
+            {
+              title: "Petshop Fechado",
+              start: "2026-12-08",
+              allDay: true,
+              color: "#000000",
+            },
+          ],
+        });
+        calendar.render();
+      });
+
+      // Exemplo de datas indisponíveis (petshop fechado)
+      const datasIndisponiveis = ["2026-08-20", "2026-08-25"];
+
+      // Exemplo de horários já reservados
+      const horariosReservados = {
+        "2026-08-19": ["09:00", "14:00"],
+        "2026-08-21": ["10:00", "15:00"],
+      };
+
+      // Horários padrão disponíveis
+      const horariosPadrao = [
+        "09:00",
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00",
+        "16:00",
+      ];
+
+      const campoData = document.getElementById("data");
+      const campoHora = document.getElementById("hora");
+
+      // Bloquear datas indisponíveis
+      campoData.addEventListener("input", function () {
+        const dataSelecionada = this.value;
+        campoHora.innerHTML = "<option value=''>Selecione...</option>";
+
+        if (datasIndisponiveis.includes(dataSelecionada)) {
+          alert("O petshop não funciona nesta data.");
+          this.value = "";
+          return;
+        }
+
+        // Carregar horários disponíveis
+        let horarios = [...horariosPadrao];
+        if (horariosReservados[dataSelecionada]) {
+          horarios = horarios.filter(
+            (h) => !horariosReservados[dataSelecionada].includes(h),
+          );
+        }
+
+        horarios.forEach((hora) => {
+          const opt = document.createElement("option");
+          opt.value = hora;
+          opt.textContent = hora;
+          campoHora.appendChild(opt);
+        });
+      });
+
+      lucide.createIcons();
+      // Captura o nome do profissional via URL
+      const params = new URLSearchParams(window.location.search);
+      const profissional = params.get("profissional");
+      if (profissional) {
+        document.getElementById("profissional").value = profissional;
+      }
+
+      // Exemplo de envio (pode ser adaptado para backend ou WhatsApp)
+      document
+        .getElementById("formAgendamento")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert(
+            "Agendamento confirmado com " +
+              document.getElementById("profissional").value +
+              "!",
+          );
+        });
+    </script>
+  </body>
+</html>

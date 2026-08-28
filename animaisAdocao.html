@@ -6,6 +6,39 @@
         '{"A":"A","B":"20150707-23-1943d6c"}',
       );
     </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Toggle animal info when clicking image
+        document.querySelectorAll('.carousel-img').forEach((img) => {
+          img.addEventListener('click', function () {
+            const info = this.nextElementSibling;
+            if (!info) return;
+            info.classList.toggle('show');
+            if (info.classList.contains('show')) {
+              info.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+
+        // If this page contains the adoption form, open when link clicked
+        document.querySelectorAll('.adopt-link').forEach((link) => {
+          link.addEventListener('click', function (e) {
+            // If link targets form on index page but this page has the form, show it here
+            const href = this.getAttribute('href') || '';
+            if (href.includes('#formAdocao')) {
+              const localForm = document.getElementById('formAdocao');
+              if (localForm) {
+                e.preventDefault();
+                localForm.classList.remove('hidden');
+                localForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const first = localForm.querySelector('input, textarea, select');
+                if (first) first.focus();
+              }
+            }
+          });
+        });
+      });
+    </script>
     <script
       src="/_sdk/f432b76fb310b513.telemetry_sdk.js"
       integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="
@@ -138,6 +171,62 @@
       .hidden {
         display: none;
       }
+      /* Carousel and animal card styles */
+      .carousel-slide {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding: 1rem 0;
+      }
+
+      .carousel-item {
+        flex: 0 0 auto;
+        width: 260px;
+        background: #fff;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      }
+
+      .carousel-item .carousel-img {
+        max-width: 220px;
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto 8px;
+        transition: transform 0.25s ease;
+        border-radius: 6px;
+      }
+
+      .carousel-item .carousel-img:hover {
+        transform: scale(1.08);
+        cursor: pointer;
+      }
+
+      .animal-info {
+        display: none;
+        width: 100%;
+      }
+
+      .animal-info.show {
+        display: block;
+      }
+
+      .btnAdotar, .adopt-link {
+        display: inline-block;
+        background: rgb(245, 158, 11);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+      }
     </style>
     <script
       src="/_sdk/0b3af1c300e720aa.resizing_sdk.js"
@@ -146,6 +235,7 @@
     ></script>
   </head>
   <body
+    id="topo"
     data-template-id="__page-root"
     class="w-full min-h-screen"
     style="background: rgb(255, 250, 245)"
@@ -166,20 +256,36 @@
           "
           >🐾 Cuidado Pet</span
         >
-        <div class="hidden md:flex gap-6 text-sm font-medium">
-          <a href="index.html" class="hover:text-amber-600 transition"
-            >Início</a
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
           >
-          <a href="produtos.html" class="hover:text-amber-600 transition"
+          <a href="#sobre" class="hover:text-amber-600 transition">Sobre</a>
+          <a href="#planos" class="hover:text-amber-600 transition">Planos</a>
+          <a href="#produtos" class="hover:text-amber-600 transition"
             >Produtos</a
           >
-          <a href="sobre.html" class="hover:text-amber-600 transition">Sobre</a>
-          <a href="agendamento.html" class="hover:text-amber-600 transition"
-            >Agendamento</a
+          <a href="#servicos" class="hover:text-amber-600 transition"
+            >Serviços</a
           >
-          <a href="cadastro.html" class="hover:text-amber-600 transition"
-            >Cadastro</a
-          >
+          <a href="#doacao" class="hover:text-amber-600 transition">Adoção</a>
+          <a href="#contato" class="hover:text-amber-600 transition">Contato</a>
+          <div class="relative">
+            <button id="profileButton" class="profile-btn" type="button">
+              <span class="profile-icon">👤</span>
+              <span id="profileName" class="profile-name">Entrar</span>
+            </button>
+            <ul
+              id="profileDropdown"
+              class="profile-dropdown"
+              aria-label="Menu de perfil"
+            >
+              <li id="profileLinkItem"><a href="perfil.html">Meu Perfil</a></li>
+              <li id="loginLinkItem"><a href="cadastro.html">Login</a></li>
+              <li id="signupLinkItem"><a href="cadastro.html">Cadastro</a></li>
+              <li id="logoutLinkItem"><button type="button">Sair</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -217,8 +323,10 @@
             font-size: 16px;
           "
         >
-          Produtos, serviços e muito carinho para cães, gatos, peixes e mais.
-          Tudo em um só lugar!
+          Do banho à clínica médica, de alimentos a acessórios. Cuidado
+          holístico para cães, gatos, aves, répteis e mais — com o carinho e a
+          precisão que cada espécie exige. Produtos, serviços e muito carinho
+          para cães, gatos, peixes e mais. Tudo em um só lugar!
         </p>
         <div
           class="hero-buttons"
@@ -230,6 +338,18 @@
           "
         >
           <a
+            href="agendamento.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Agendamento</a
+          ><a
             href="#contato"
             data-template-id="hero-cta"
             class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
@@ -383,434 +503,6 @@
     </header>
     <br />
     <main>
-      <!-- Sobre -->
-      <section id="sobre" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <img
-            data-template-id="about-img"
-            class="canva-image rounded-2xl shadow-xl w-full h-80 object-cover"
-            loading="lazy"
-            src="https://images.pexels.com/photos/6235233/pexels-photo-6235233.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-            alt="A veterinarian checks a German Shepherd's health using a stethoscope on a clinic table."
-          />
-          <div>
-            <h2
-              data-template-id="about-title"
-              class="canva-text heading-font text-3xl font-bold"
-              style="
-                color: rgb(41, 37, 36);
-                font-weight: 700;
-                font-style: normal;
-                font-size: 24px;
-              "
-            >
-              Sobre Nós
-            </h2>
-            <p
-              data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600"
-            >
-              Há mais de 10 anos cuidando dos pets de Recife com amor, dedicação
-              e profissionalismo. Nossa equipe é apaixonada por animais e
-              oferece o melhor em nutrição, saúde e bem-estar.
-            </p>
-          </div>
-        </div>
-      </section>
-      <!-- Produtos -->
-      <section
-        id="produtos"
-        data-template-id="products-section"
-        class="canva-section py-20 px-6"
-        style="background: rgb(254, 243, 199)"
-      >
-        <div class="max-w-6xl mx-auto">
-          <h2
-            data-template-id="products-title"
-            class="canva-text heading-font text-3xl font-bold text-center mb-12"
-            style="
-              color: rgb(41, 37, 36);
-              font-weight: 700;
-              font-style: normal;
-              font-size: 24px;
-            "
-          >
-            Nossos Produtos
-          </h2>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div
-              data-template-id="prod-1"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-1-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/8473516/pexels-photo-8473516.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="An overhead shot of dog food in a white bowl placed on a wooden floor"
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-1-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Rações Premium
-                </h3>
-                <p
-                  data-template-id="prod-1-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Nutrição completa para cães e gatos de todas as idades.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="prod-2"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-2-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/1436139/pexels-photo-1436139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Cute wet puppy in bathtub looking up during bath time."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-2-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Higiene &amp; Banho
-                </h3>
-                <p
-                  data-template-id="prod-2-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Shampoos, condicionadores e acessórios para o banho perfeito.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="prod-3"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-3-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/16684384/pexels-photo-16684384.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Cute puppy lying comfortably in a soft, warm dog bed."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-3-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Camas &amp; Conforto
-                </h3>
-                <p
-                  data-template-id="prod-3-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Caminhas macias e aconchegantes para o descanso do seu pet.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="prod-4"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-4-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/2156311/pexels-photo-2156311.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Close-up of a vivid blue discus fish swimming in a serene freshwater setting."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-4-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Aquários &amp; Peixes
-                </h3>
-                <p
-                  data-template-id="prod-4-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Aquários decorados e peixes tropicais coloridos.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="prod-5"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-5-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/5482828/pexels-photo-5482828.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Spotted Dalmatian dog eating from a metal bowl indoors on a wooden floor."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-5-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Comedouros
-                </h3>
-                <p
-                  data-template-id="prod-5-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Comedouros e bebedouros em inox e cerâmica.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="prod-6"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="prod-6-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/7368228/pexels-photo-7368228.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Cheerful dog standing in a wooden doghouse on a sunny day outdoors."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="prod-6-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Casinhas
-                </h3>
-                <p
-                  data-template-id="prod-6-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Casinhas de madeira resistentes para o quintal.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- Serviços -->
-      <section id="servicos" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto">
-          <h2
-            data-template-id="services-title"
-            class="canva-text heading-font text-3xl font-bold text-center mb-12"
-            style="
-              color: rgb(41, 37, 36);
-              font-weight: 700;
-              font-style: normal;
-              font-size: 24px;
-            "
-          >
-            Serviços
-          </h2>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div
-              data-template-id="svc-1"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="svc-1-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/19145882/pexels-photo-19145882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="A small dog being professionally groomed in a pet spa setting, receiving a bath."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="svc-1-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Banho &amp; Tosa
-                </h3>
-                <p
-                  data-template-id="svc-1-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Banho relaxante e tosa profissional com carinho.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="svc-2"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="svc-2-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/6235241/pexels-photo-6235241.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="A vet in blue scrubs performs a checkup on a dog using a stethoscope."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="svc-2-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Veterinário
-                </h3>
-                <p
-                  data-template-id="svc-2-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Consultas, vacinas e exames com veterinários experientes.
-                </p>
-              </div>
-            </div>
-            <div
-              data-template-id="svc-3"
-              class="canva-card rounded-2xl overflow-hidden shadow-lg"
-              style="background: rgb(255, 255, 255)"
-            >
-              <img
-                data-template-id="svc-3-img"
-                class="canva-image w-full h-48 object-cover"
-                loading="lazy"
-                src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-                alt="Two Belgian Malinois dogs enjoying playtime in a natural park setting."
-              />
-              <div class="p-5">
-                <h3
-                  data-template-id="svc-3-name"
-                  class="canva-text font-bold text-lg"
-                  style="
-                    color: rgb(41, 37, 36);
-                    font-weight: 700;
-                    font-style: normal;
-                    font-size: 19px;
-                  "
-                >
-                  Hotel &amp; Creche
-                </h3>
-                <p
-                  data-template-id="svc-3-desc"
-                  class="canva-text text-sm mt-1"
-                  style="
-                    color: rgb(120, 113, 108);
-                    font-weight: 400;
-                    font-style: normal;
-                    font-size: 16px;
-                  "
-                >
-                  Hospedagem segura e divertida enquanto você viaja.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
       <!-- Animais para Adoção -->
       <section
         id="planos"
@@ -818,110 +510,245 @@
         class="canva-section py-20 px-6"
         style="background: rgb(231, 185, 211)"
       >
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="max-w-6xl mx-auto grid md: gap-12 items-center">
           <div>
             <h2
               data-template-id="donation-title"
               class="canva-text heading-font text-3xl font-bold"
               style="
-                color: white;
+                color: rgb(12, 12, 12);
                 font-weight: 700;
                 font-style: normal;
                 font-size: 24px;
+                text-align: center;
               "
             >
-              Nossos Planos Pet
+              Nossos Pets Disponiveis para Adoção
             </h2>
-            <p
-              data-template-id="donation-text"
-              class="canva-text mt-4 leading-relaxed"
-              style="
-                color: white;
-                font-weight: 400;
-                font-style: normal;
-                font-size: 16px;
-              "
-            >
-              Temos vários peludinhos esperando um lar. Venha conhecer nossos
-              resgatados e dê a eles uma segunda chance. A adoção é gratuita e
-              inclui vacinas e castração.
-            </p>
           </div>
-          <img
-            data-template-id="donation-img"
-            class="canva-image rounded-2xl shadow-xl w-full h-90 object-cover"
-            loading="lazy"
-            src="images/animals-planos.png"
-            alt="A woman lovingly cuddles her Shih Tzu puppy, wrapped in a warm blanket outdoors."
-          />
         </div>
         <br />
         <div class="carousel-container">
           <div class="carousel-slide" id="carouselSlide">
             <!-- Item 1 -->
             <div class="carousel-item">
-              <img src="https://placekitten.com/800/300" alt="Gato" />
+              <img class="carousel-img"
+                src="images/ADOAÇAO/9.png"
+                alt="Gato"
+              />
               <div class="animal-info">
-                <p><label>Data aprox. nascimento:</label> 05/2022</p>
+                <p><label>Atende por:</label> Melzinha</p>
+                <p><label>Data aprox. nascimento:</label> 07/2026</p>
                 <p><label>Sexo:</label> Fêmea</p>
-                <p>
-                  <label>Raça:</label>
-                  <select>
-                    <option>SRD (Sem Raça Definida)</option>
-                    <option>Persa</option>
-                    <option>Siamês</option>
-                    <option>Maine Coon</option>
-                  </select>
+                <p>Raça:
+                  <label>SRD (Sem Raça Definida)</label>
                 </p>
                 <p><label>Vacinado:</label> Sim</p>
                 <p>
+                  <label>Observações:</label> Adoro carinho na barriga, gosta de brincar e se esconder em baixo da cama, adora dormir.</p>
                   <input type="checkbox" id="termo1" />
                   <label for="termo1">Li e aceito o termo de compromisso</label>
                 </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
               </div>
             </div>
             <!-- Item 2 -->
             <div class="carousel-item">
-              <img src="https://placedog.net/800/300?id=1" alt="Cachorro" />
+              <img class="carousel-img" src="images/ADOAÇAO/10.png" alt="Cachorro" />
               <div class="animal-info">
-                <p><label>Data aprox. nascimento:</label> 01/2021</p>
-                <p><label>Sexo:</label> Macho</p>
                 <p>
-                  <label>Raça:</label>
-                  <select>
-                    <option>SRD (Sem Raça Definida)</option>
-                    <option>Labrador</option>
-                    <option>Poodle</option>
-                    <option>Bulldog</option>
-                  </select>
+                  <label>Atende por:</label> Kacá e Cadu
                 </p>
+                <p><label>Data aprox. nascimento:</label> 01/08/2026</p>
+                <p><label>Sexo:</label> Macho</p>
+                <p>Raça:
+                  <label>Pastor Australiano</label></p>
                 <p><label>Vacinado:</label> Não</p>
+                <p>
+                  <label>Observações:</label> Convive bem com outros animais, são bons parceiros. Adoram carinho embaixo da orelha [ambos], comem bem ração seca, gosta de brincar de pegar a bolinha e na água, aprendem fácil e aceitam comandos, convivem bem com outros animais [independente de raça].</p>
+                  <p>
+                  <label></label> São boas companhias para crianças e idosos.</p>
                 <p>
                   <input type="checkbox" id="termo2" />
                   <label for="termo2">Li e aceito o termo de compromisso</label>
                 </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
               </div>
             </div>
             <!-- Item 3 -->
             <div class="carousel-item">
-              <img src="https://placekitten.com/801/300" alt="Gato" />
+              <img class="carousel-img" src="images/ADOAÇAO/11.png" alt="Gato" />
               <div class="animal-info">
-                <p><label>Data aprox. nascimento:</label> 09/2023</p>
-                <p><label>Sexo:</label> Macho</p>
-                <p>
-                  <label>Raça:</label>
-                  <select>
-                    <option>SRD (Sem Raça Definida)</option>
-                    <option>Bengal</option>
-                    <option>Angorá</option>
-                    <option>Ragdoll</option>
-                  </select>
-                </p>
+                <p><label>Atende por:</label> Diversos</p>
+                <p><label>Data aprox. nascimento:</label> 05/2026</p>
+                <p><label>Sexo:</label> Fêmea</p>
+                <p><label>Raça:</label> Labrador</p>
                 <p><label>Vacinado:</label> Sim</p>
+                <p>
+                  <label>Observações:</label> São 9 filhotes, 5 fêmeas e 3 machos. Colocamos nomes, contudo é uma opção alterar os nomes assim que adotados.</p>
+                  <p>
+                  <label></label> Todos já foram desmamados e estão com a vacinação em dia. Aceitam comandos básicos, fazem as necessidades no local designado. São bagunceiros e carinhosos. São excelentes companhias para crianças e idosos.</p>
+                <p>
                 <p>
                   <input type="checkbox" id="termo3" />
                   <label for="termo3">Li e aceito o termo de compromisso</label>
                 </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 4 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/12.png" alt="Gato" />
+              <div class="animal-info">
+                <p><label>Atende por:</label>Yellow</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Fêmea</p>
+                <p><label>Raça:</label> Persa</p>
+                <p><label>Vacinado:</label> Sim</p>
+                <p>
+                  <label>Observações:</label> Um gato carinhoso, mas com algumas rituais. Não convive bem com outros gatos, se assusta fácil, necessita de tempo para se adaptar.</p>
+                  <p>
+                  <label></label> Adora escalar e fazer as necessidades no local designado. Tem hábitos nortunos.</p>
+                <p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 5 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/4.png" alt="Gato" />
+              <div class="animal-info">
+                <p><label>Atende por:</label> Floquinho</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Macho</p>
+                <p><label>Raça:</label> Poodle</p>
+                <p><label>Vacinado:</label> Não sabe informar</p>
+                <p>
+                  <label>Observações:</label> Um carinhoso, mas se assusta fácil com barulhos alto [escapamento de moto, estouro de balões de aniversário, voz alta], foi encontrado na rua sem coleira. Tenho gatos e meus gatos não se acostumaram com ele. Mas, convive bem com outros crianças, meus filhos e sobrinhos foram o que mais gostaram, ele necessita de tempo para se adaptar com o ambiente e com pessoas.</p>
+                  <p> Acredito que ele foi maltratado, pois se assusta quando gesticulamos com as mãos, principalmente com as mãos levanta ou próximo dele, fácil com barulhos alto. Ele também é muito brincalhão e adora brincar com os outros animais.</p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 6 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/3.png" alt="Gato" />
+              <div class="animal-info">
+                <p><label>Atende por:</label> os chamos de Tom e Jerry</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Macho</p>
+                <p><label>Raça:</label> SDR</p>
+                <p><label>Vacinado:</label> Não sabe informar</p>
+                <p>
+                  <label>Observações:</label> Os vizinhos se mudaram e deixaram para trás essa dupla, são inseparaveis, são companheiros, carinhosos, não sei informar a idade, por passarem um tempo sozinhos e abandonados estão assustados, contudo, lembros deles quando ainda viviam com os seus antigos tutores aqui na rua eram bastante calmos, adoravam brincar com as crianças.</p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+
+            </div>
+            <!-- Item 7 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/15.png" alt="Gato" />
+              <div class="animal-info">
+                <p><label>Atende por:</label> Floquinho</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Macho</p>
+                <p><label>Raça:</label> Siberiano</p>
+                <p><label>Vacinado:</label> Não sabe informar</p>
+                <p>
+                  <label>Observações:</label> Um gato de porte médio a grande e patas largas, carinhoso, adora pular, saltas, locais altos, para dormir adora locais escuros e frio, foi encontrado na rua sem coleira. </p>
+                  <p> Adoram a companhia humana e costumam seguir os donos pela casa. É muito brincalhão, ele ama brinquedos interativos. É sociável e amigável. No geral, ele costuma se dar muito bem com crianças, visitas e até com outros animais.É fascinado por água, diferente da maioria dos felinos, muitos siberianos adoram brincar com água corrente. É altamente inteligentes, ou seja, aprende truques facilmente e é ótimo em resolver pequenos desafios (como abrir portas). É um animal ativo e ágel, apesar do seu porte pesado, é excelente saltador e adora lugares altos. É silencioso na maior parte do tempo, expressa-se através de miados curtos e sons que parecem "trinados".</p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 8 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/login-background.jpg" alt="cachorro" />
+              <div class="animal-info">
+                <p><label>Atende por:</label>Fred</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe </p>
+                <p><label>Sexo:</label> Macho</p>
+                <p><label>Raça:</label> Golden Retriever</p>
+                <p><label>Vacinado:</label>Sim</p>
+                <p>
+                  <label>Observações:</label> Um animal carinhoso, adora fugir, então não pode facilitar porta ou portão aberto, talvez tenha se perdido assim, tem medo de tudo que faço barulho, foi encontrado na rua sem coleira, sujo e com a tosa vencida. Foi encontrado na Avendida Abdias de Carvalho, assustado, com muita fome e sede.</p>
+                  <p>Ele é muito brincalhão, adora brincar com os outros animais, não pode ver uma poça d'água que corre para pular e ficar deitado.</p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 9 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/13.png" alt="cachorro" />
+              <div class="animal-info">
+                <p><label>Atende por:</label> Duque</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Macho</p>
+                <p><label>Raça:</label> SRD</p>
+                <p><label>Vacinado:</label> Não sabe informar</p>
+                <p>
+                  <label>Observações:</label> Encontrado perdido vagando pela rua. Um cachorro carinhoso, adora água, brincar, com habitos matinais, foi encontrado sem coleira. Convivem bem com outros animais, em especial com outros cães menores e gatos.</p>
+                  <p> Não sei perdeu, ou foi abandonado, mas parece ser sido treinado, pois sabe comandos como: role, deite, sente, finga de morto. Ele também é muito brincalhão e ficar na janela olhando a rua.</p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
+              </div>
+            </div>
+            <!-- Item 10 -->
+            <div class="carousel-item">
+              <img class="carousel-img" src="images/ADOAÇAO/14.png" alt="cachorro" />
+              <div class="animal-info">
+                <p><label>Atende por:</label> Ainda sem nome</p>
+                <p><label>Data aprox. nascimento:</label> Não sabe informar</p>
+                <p><label>Sexo:</label> Fêmea</p>
+                <p><label>Raça:</label> SRD</p>
+                <p><label>Vacinado:</label> Não sei</p>
+                <p>
+                  <label>Observações:</label> Apesar de ser um filhote, é um carinhoso, com um olhar um pouco triste, como todo filhote  se assusta fácil com barulhos alto. Ele foi encontrado sem coleira. Não tenho como ficar com ele, pois meus filhos são alergicos. </p>
+                  <p> Adorar brincar e fazer barulho, gosta de dormir em locais como embaixa da cama, do armario, em fim locais escuros e apertados. </p>
+                <p>
+                  <input type="checkbox" id="termo3" />
+                  <label for="termo3">Li e aceito o termo de compromisso</label>
+                </p>
+                <a class="adopt-link" href="index.html#formAdocao">
+                  <strong>Adotar</strong>
+                </a>
               </div>
             </div>
           </div>
@@ -1308,6 +1135,22 @@
         >
           © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
         </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: rgb(214, 211, 209);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
       </div>
     </footer>
     <script

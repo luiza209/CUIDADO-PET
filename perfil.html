@@ -348,6 +348,7 @@
     ></script>
   </head>
   <body
+    id="topo"
     data-template-id="__page-root"
     class="w-full min-h-screen"
     style="background: rgb(255, 250, 245)"
@@ -369,8 +370,8 @@
           >🐾 Cuidado Pet</span
         >
         <div class="hidden md:flex items-center gap-6 text-sm font-medium">
-          <a href="index.html" class="hover:text-amber-600 transition"
-            >Início</a
+          <a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
           >
           <a href="sobre.html" class="hover:text-amber-600 transition">Sobre</a>
           <a href="#contato" class="hover:text-amber-600 transition">Contato</a>
@@ -495,8 +496,18 @@
                 >
                   Perfil do Usuário
                 </h2>
-                <input type="text" placeholder="Nome completo" required />
-                <input type="date" placeholder="Data de Nascimento" required />
+                <input
+                  id="perfil-nome"
+                  type="text"
+                  placeholder="Nome completo"
+                  required
+                />
+                <input
+                  id="perfil-nascimento"
+                  type="date"
+                  placeholder="Data de Nascimento"
+                  required
+                />
                 <select required>
                   <option value="" disabled selected>Selecione o sexo</option>
                   <option value="masculino">Masculino</option>
@@ -509,30 +520,111 @@
                   <option value="masculino">Homem Transgênero</option>
                   <option value="masculino">Homem Trans Binária</option>
                   <option value="masculino">Homem Não Binário</option>
-                  <option value="outro">Outro</option>
+                  <option value="outro">Outra Identidade de Genêro</option>
+                  <option value="Prefiro não responder">prefiroNaoResponder</option>
                 </select>
                 <div style="display: flex; gap: 10px">
-                  <input type="text" placeholder="Telefone" required />
-                  <input type="text" placeholder="CPF" required />
-                  <input type="text" placeholder="RG" required />
-                  <input type="text" placeholder="Telefone" required />
+                  <input
+                    id="perfil-telefone"
+                    type="text"
+                    placeholder="Telefone"
+                    required
+                  />
+                  <input
+                    id="perfil-cpf"
+                    type="text"
+                    placeholder="CPF"
+                    required
+                  />
+                  <input id="perfil-rg" type="text" placeholder="RG" required />
+                  <input
+                    id="perfil-telefone-2"
+                    type="text"
+                    placeholder="Telefone"
+                    required
+                  />
                 </div>
                 <div style="display: flex; gap: 10px">
-                  <input type="email" placeholder="Email" required />
-                  <input type="email" placeholder="Confirmar Email" required />
-                  <input type="password" placeholder="Senha" required />
-                  <input type="password" placeholder="Alterar Senha" required />
+                  <input
+                    id="perfil-email"
+                    type="email"
+                    placeholder="Email"
+                    required
+                  />
+                  <input
+                    id="perfil-email-confirm"
+                    type="email"
+                    placeholder="Confirmar Email"
+                    required
+                  />
+                  <input
+                    id="perfil-senha"
+                    type="password"
+                    placeholder="Senha"
+                    required
+                  />
+                  <input
+                    id="perfil-senha-alterar"
+                    type="password"
+                    placeholder="Alterar Senha"
+                    required
+                  />
                 </div>
                 <div style="display: flex; gap: 10px">
-                  <input type="text" placeholder="Endereço" required />
-                  <input type="text" placeholder="Número" required />
-                  <input type="text" placeholder="Complemento" />
+                  <input
+                    id="perfil-endereco"
+                    type="text"
+                    placeholder="Endereço"
+                    required
+                  />
+                  <input
+                    id="perfil-numero"
+                    type="text"
+                    placeholder="Número"
+                    required
+                  />
+                  <input
+                    id="perfil-complemento"
+                    type="text"
+                    placeholder="Complemento"
+                  />
                 </div>
                 <div style="display: flex; gap: 10px">
-                  <input type="text" placeholder="Bairro" required />
-                  <input type="text" placeholder="Cidade" required />
-                  <input type="text" placeholder="Estado" required />
-                  <input type="text" placeholder="CEP" required />
+                  <input
+                    id="perfil-bairro"
+                    type="text"
+                    placeholder="Bairro"
+                    required
+                  />
+                  <input
+                    id="perfil-cidade"
+                    type="text"
+                    placeholder="Cidade"
+                    required
+                  />
+                  <input
+                    id="perfil-estado"
+                    type="text"
+                    placeholder="Estado"
+                    required
+                  />
+                  <input
+                    id="perfil-cep"
+                    type="text"
+                    placeholder="CEP"
+                    required
+                  />
+                  <button
+                    type="button"
+                    id="perfil-buscar-cep"
+                    style="padding: 10px"
+                  >
+                    Buscar CEP
+                  </button>
+                  <span
+                    id="perfil-cep-msg"
+                    style="align-self: center; margin-left: 8px; color: #444"
+                  ></span>
                 </div>
               </div>
 
@@ -545,6 +637,23 @@
                   font-size: 24px;
                 "
               >
+                <h2>Histórico de Compras</h2>
+                <table id="tabela-compras">
+                  <thead>
+                    <tr>
+                      <th>Produto</th>
+                      <th>Quantidade</th>
+                      <th>Valor Unitário</th>
+                      <th>Data</th>
+                      <th>Valor Total</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Compras serão inseridas aqui via JavaScript -->
+                  </tbody>
+                </table>
+
                 Formas de Pagamento
               </h2>
               <div class="card-form">
@@ -765,6 +874,22 @@
         >
           © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
         </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: rgb(214, 211, 209);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
       </div>
     </footer>
     <script

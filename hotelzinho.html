@@ -142,6 +142,7 @@
     ></script>
   </head>
   <body
+    id="topo"
     data-template-id="__page-root"
     class="w-full min-h-screen"
     style="background: rgb(255, 250, 245)"
@@ -163,6 +164,9 @@
           >🐾 Cuidado Pet</span
         >
         <div class="hidden md:flex gap-6 text-sm font-medium">
+          <a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
+          >
           <a href="#sobre" class="hover:text-amber-600 transition">Sobre</a>
           <a href="#produtos" class="hover:text-amber-600 transition"
             >Produtos</a
@@ -172,6 +176,12 @@
           >
           <a href="#doacao" class="hover:text-amber-600 transition">Adoção</a>
           <a href="#contato" class="hover:text-amber-600 transition">Contato</a>
+          <a
+            href="carrinho-compras.html"
+            class="hover:text-amber-600 transition"
+          >
+            <span id="cart-count">0</span> itens
+          </a>
         </div>
       </div>
     </nav>
@@ -366,10 +376,9 @@
                       <option value="colho">Coelho</option>
                       <option value="coruja">Coruja</option>
                       <option value="gato">Gato</option>
+                      <option value="gerbil">Gerbil</option>
                       <option value="furao">Furão</option>
                       <option value="hamster">Hamster</option>
-                      <option value="furao">Furão</option>
-                      <option value="gerbil">Gerbil</option>
                       <option value="passarinho">Passarinho</option>
                       <option value="peixe">Peixe</option>
                       <option value="porquinho">Porquinho da Índia</option>
@@ -446,6 +455,11 @@
                   <label>Data de Saída:</label>
                   <input type="date" id="dataSaida" required />
 
+                  <div
+                    id="agendamento-msg"
+                    class="field-error hidden"
+                    style="margin-bottom: 8px"
+                  ></div>
                   <label>Plano:</label>
                   <select id="plano" required>
                     <option value="">Selecione...</option>
@@ -846,6 +860,22 @@
         >
           © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
         </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: rgb(214, 211, 209);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
       </div>
     </footer>
     <script
@@ -857,6 +887,7 @@
       src="/_sdk/0179d719c431a79e.data_sdk.js"
       integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
     ></script>
+    <script src="js/produtos.js"></script>
     <script src="js/hotelzinho.js"></script>
     <script>
       lucide.createIcons();

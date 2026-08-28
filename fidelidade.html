@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Plano Fidelidade | Cuidado Pet</title>
+
+    <link rel="stylesheet" href="css/fidelidade.css" />
+  </head>
+
+  <body>
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+    <header class="header">
+      <nav class="navbar">
+        <div class="logo">🐾 Cuidado Pet</div>
+
+        <div class="nav-links">
+          <a href="index.html">Início</a>
+          <a href="produtos.html">Produtos</a>
+          <a href="perfil.html">Meu Perfil</a>
+          <a href="fidelidade.html" class="active"> ⭐ Fidelidade </a>
+
+          <a href="produtos.html" class="cart-link">
+            🛒 Carrinho
+            <span id="cart-count">0</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =========================
+         CONTEÚDO PRINCIPAL
+    ========================== -->
+    <main class="fidelidade-container">
+      <!-- =========================
+             APRESENTAÇÃO DO PLANO
+        ========================== -->
+      <section class="fidelidade-hero">
+        <div class="hero-content">
+          <span class="hero-icon">⭐</span>
+
+          <h1>Plano Fidelidade Cuidado Pet</h1>
+
+          <p>
+            Tenha descontos exclusivos em produtos selecionados de acordo com o
+            perfil do seu pet e programe suas compras para receber tudo no
+            período que preferir.
+          </p>
+
+          <div class="beneficios">
+            <div class="beneficio">
+              <span>🎁</span>
+              <strong>Até 15% OFF</strong>
+              <p>Em produtos selecionados</p>
+            </div>
+
+            <div class="beneficio">
+              <span>📅</span>
+              <strong>Compra programada</strong>
+              <p>Escolha entre 15, 20 ou 30 dias</p>
+            </div>
+
+            <div class="beneficio">
+              <span>🐶</span>
+              <strong>Personalizado</strong>
+              <p>Produtos conforme seu perfil</p>
+            </div>
+
+            <div class="beneficio">
+              <span>💳</span>
+              <strong>Pagamento flexível</strong>
+              <p>PIX, boleto ou cartão</p>
+            </div>
+          </div>
+
+          <button id="btnAderirPlano" class="btn-principal" type="button">
+            ⭐ Aderir ao Plano Fidelidade
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================
+             STATUS DO PLANO
+        ========================== -->
+      <section id="statusPlano" class="status-plano hidden">
+        <div class="status-header">
+          <div>
+            <span class="status-icon">⭐</span>
+
+            <div>
+              <h2>Meu Plano Fidelidade</h2>
+
+              <p>
+                Status:
+                <strong id="statusPlanoTexto"> Ativo </strong>
+              </p>
+            </div>
+          </div>
+
+          <span id="statusBadge" class="status-badge"> ATIVO </span>
+        </div>
+
+        <div class="status-informacoes">
+          <div>
+            <span>📅 Frequência</span>
+            <strong id="frequenciaAtual"> Não definida </strong>
+          </div>
+
+          <div>
+            <span>🛒 Próxima compra</span>
+            <strong id="proximaCompra"> Não definida </strong>
+          </div>
+
+          <div>
+            <span>💳 Pagamento</span>
+            <strong id="pagamentoAtual"> Não definido </strong>
+          </div>
+
+          <div>
+            <span>💰 Total programado</span>
+            <strong id="totalProgramado"> R$ 0,00 </strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PRODUTOS PERSONALIZADOS
+        ========================== -->
+      <section class="produtos-fidelidade">
+        <div class="section-title">
+          <span>🐾</span>
+
+          <div>
+            <h2>Produtos selecionados para você</h2>
+
+            <p id="mensagemPerfil">
+              Produtos selecionados de acordo com as informações do seu perfil.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filtros por animal -->
+        <div class="filtros-pets">
+          <button class="filtro-pet active" data-pet="todos" type="button">
+            🐾 Todos
+          </button>
+
+          <button class="filtro-pet" data-pet="cachorros" type="button">
+            🐶 Cachorros
+          </button>
+
+          <button class="filtro-pet" data-pet="gatos" type="button">
+            🐱 Gatos
+          </button>
+
+          <button class="filtro-pet" data-pet="aves" type="button">
+            🐦 Aves
+          </button>
+
+          <button class="filtro-pet" data-pet="peixes" type="button">
+            🐟 Peixes
+          </button>
+        </div>
+
+        <!-- Produtos serão inseridos pelo JavaScript -->
+        <div id="produtosFidelidade" class="produtos-grid"></div>
+      </section>
+
+      <!-- =========================
+             ESCOLHA DA COMPRA
+        ========================== -->
+      <section class="programar-compra">
+        <div class="section-title">
+          <span>🛒</span>
+
+          <div>
+            <h2>Programar uma compra</h2>
+
+            <p>
+              Escolha uma compra anterior ou monte uma nova compra para repetir
+              automaticamente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Compra anterior -->
+        <div class="opcao-compra">
+          <div class="opcao-header">
+            <span>📦</span>
+
+            <div>
+              <h3>Repetir uma compra anterior</h3>
+
+              <p>
+                Você pode programar novamente uma compra realizada antes ou
+                depois de aderir ao Plano Fidelidade.
+              </p>
+            </div>
+          </div>
+
+          <div id="historicoCompras" class="historico-compras">
+            <!-- Compras serão carregadas pelo JavaScript -->
+          </div>
+        </div>
+
+        <!-- Nova compra -->
+        <div class="opcao-compra">
+          <div class="opcao-header">
+            <span>🛍️</span>
+
+            <div>
+              <h3>Criar uma nova compra</h3>
+
+              <p>Escolha os produtos que deseja receber novamente.</p>
+            </div>
+          </div>
+
+          <button id="btnNovaCompra" class="btn-secundario" type="button">
+            Escolher produtos
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================
+             FREQUÊNCIA
+        ========================== -->
+      <section class="frequencia-section">
+        <div class="section-title">
+          <span>📅</span>
+
+          <div>
+            <h2>Frequência da compra</h2>
+
+            <p>Escolha quando deseja repetir sua compra.</p>
+          </div>
+        </div>
+
+        <div class="frequencia-opcoes">
+          <label class="frequencia-card">
+            <input type="radio" name="frequencia" value="15" />
+
+            <span class="frequencia-numero"> 15 </span>
+
+            <span> dias </span>
+
+            <small> A cada 15 dias </small>
+          </label>
+
+          <label class="frequencia-card">
+            <input type="radio" name="frequencia" value="20" />
+
+            <span class="frequencia-numero"> 20 </span>
+
+            <span> dias </span>
+
+            <small> A cada 20 dias </small>
+          </label>
+
+          <label class="frequencia-card">
+            <input type="radio" name="frequencia" value="30" />
+
+            <span class="frequencia-numero"> 30 </span>
+
+            <span> dias </span>
+
+            <small> A cada 30 dias </small>
+          </label>
+        </div>
+      </section>
+
+      <!-- =========================
+             RESUMO DA COMPRA
+        ========================== -->
+      <section class="resumo-section">
+        <div class="section-title">
+          <span>🧾</span>
+
+          <div>
+            <h2>Resumo da compra programada</h2>
+
+            <p>Confira os produtos, descontos e frete.</p>
+          </div>
+        </div>
+
+        <div id="resumoProdutos">
+          <!-- Produtos serão inseridos pelo JavaScript -->
+        </div>
+
+        <div class="resumo-valores">
+          <div>
+            <span>Subtotal:</span>
+            <strong id="subtotal"> R$ 0,00 </strong>
+          </div>
+
+          <div>
+            <span>Desconto Fidelidade:</span>
+            <strong id="descontoFidelidade" class="desconto">
+              - R$ 0,00
+            </strong>
+          </div>
+
+          <div>
+            <span>Frete:</span>
+            <strong id="frete"> R$ 0,00 </strong>
+          </div>
+
+          <div class="total-final">
+            <span> Total: </span>
+
+            <strong id="totalFinal"> R$ 0,00 </strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PAGAMENTO
+        ========================== -->
+      <section class="pagamento-section">
+        <div class="section-title">
+          <span>💳</span>
+
+          <div>
+            <h2>Forma de pagamento</h2>
+
+            <p>Escolha como deseja pagar sua compra.</p>
+          </div>
+        </div>
+
+        <div class="pagamento-opcoes">
+          <label class="pagamento-card">
+            <input type="radio" name="pagamento" value="pix" />
+
+            <span class="pagamento-icon"> 💚 </span>
+
+            <strong>PIX</strong>
+
+            <small> Pagamento à vista </small>
+          </label>
+
+          <label class="pagamento-card">
+            <input type="radio" name="pagamento" value="boleto" />
+
+            <span class="pagamento-icon"> 🧾 </span>
+
+            <strong>Boleto</strong>
+
+            <small> Pagamento à vista </small>
+          </label>
+
+          <label class="pagamento-card">
+            <input type="radio" name="pagamento" value="cartao" />
+
+            <span class="pagamento-icon"> 💳 </span>
+
+            <strong> Cartão de crédito </strong>
+
+            <small> Parcelamento conforme o valor </small>
+          </label>
+        </div>
+
+        <!-- Parcelamento -->
+        <div id="parcelamentoContainer" class="parcelamento hidden">
+          <label for="parcelas"> Número de parcelas: </label>
+
+          <select id="parcelas">
+            <option value="1">1x</option>
+
+            <option value="2">2x</option>
+
+            <option value="3">3x</option>
+
+            <option value="4">4x</option>
+          </select>
+
+          <p id="valorParcela">Valor da parcela: R$ 0,00</p>
+        </div>
+
+        <!-- Regras -->
+        <div class="regras-parcelamento">
+          <h3>💳 Regras de parcelamento</h3>
+
+          <ul>
+            <li>Até R$ 249,99: pagamento em 1x.</li>
+
+            <li>A partir de R$ 250,00: até 2x.</li>
+
+            <li>Acima de R$ 450,00: até 3x.</li>
+
+            <li>Acima de R$ 650,00: até 4x.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =========================
+             CONFIRMAÇÃO
+        ========================== -->
+      <section class="confirmacao-section">
+        <label class="checkbox-confirmacao">
+          <input type="checkbox" id="aceitePlano" />
+
+          <span>
+            Li e concordo com as condições do Plano Fidelidade Cuidado Pet e
+            autorizo a programação das compras conforme as opções selecionadas.
+          </span>
+        </label>
+
+        <button id="btnConfirmarFidelidade" class="btn-confirmar" type="button">
+          ⭐ Confirmar Plano Fidelidade
+        </button>
+      </section>
+    </main>
+
+    <!-- =========================
+         MODAL DE ADESÃO
+    ========================== -->
+    <div id="modalAdesao" class="modal hidden">
+      <div class="modal-content">
+        <button
+          id="fecharModal"
+          class="modal-close"
+          type="button"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+
+        <span class="modal-icon"> ⭐ </span>
+
+        <h2>Aderir ao Plano Fidelidade</h2>
+
+        <p>
+          Ao aderir ao plano, você poderá programar compras e receber descontos
+          de até 15% em produtos selecionados para o perfil do seu pet.
+        </p>
+
+        <button id="confirmarAdesao" class="btn-principal" type="button">
+          Confirmar adesão
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================
+         RODAPÉ
+    ========================== -->
+    <footer class="footer">
+      <p>© 2026 Cuidado Pet — Todos os direitos reservados.</p>
+
+      <p>🐾 Cuidando de quem cuida dos seus melhores amigos.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/fidelidade.js"></script>
+  </body>
+</html>

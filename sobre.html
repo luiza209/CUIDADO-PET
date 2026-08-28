@@ -20,6 +20,11 @@
       rel="stylesheet"
     />
     <style>
+      *{
+        margin: 0;
+        padding: 0;
+      }
+
       body {
         font-family: "DM Sans", sans-serif;
       }
@@ -32,9 +37,17 @@
         scroll-behavior: smooth;
       }
 
-      h1, h2, h3, h4, h5, h6 {
+      h1,
+      h2,
+      h3, {
         color: rgb(255, 255, 255);
         font-weight: 700;
+        font-style: normal;
+        font-size: 32px;
+      }
+
+      h4 {
+        color: rgb(15, 15, 15);
         font-style: normal;
         font-size: 32px;
       }
@@ -43,7 +56,7 @@
         font-weight: 400;
         font-style: normal;
         font-size: 16px;
-        color: rgb(87, 83, 78);
+        color: rgb(15, 15, 15);
       }
 
       .btn-container {
@@ -65,6 +78,61 @@
       button:hover {
         background: #eeb8d7;
       }
+
+      /* Início Equipe de Colaboradores */
+      .team-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .team-img img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 12px;
+        transition: transform 0.4s ease;
+      }
+
+      .team-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .overlay {
+        position: absolute;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .team-card:hover .overlay {
+        opacity: 1;
+      }
+      /* Fim Equipe de Colaboradores */
+
+      /* Início do Botão de Agendamento */
+      .agendar-btn {
+        display: inline-block;
+        background: #f59e0b; /* laranja */
+        color: #fff;
+        font-weight: bold;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+
+      .agendar-btn:hover {
+        background: #d97706; /* tom mais escuro */
+        transform: scale(1.05);
+      }
+      /* Fim do Botão de Agendamento */
 
       #confirmacao {
         max-width: 400px;
@@ -142,6 +210,7 @@
     ></script>
   </head>
   <body
+    id="topo"
     data-template-id="__page-root"
     class="w-full min-h-screen"
     style="background: rgb(255, 250, 245)"
@@ -162,10 +231,9 @@
           "
           >🐾 Cuidado Pet</span
         >
-        <div class="hidden md:flex gap-6 text-sm font-medium">
-          <a href="index.html" class="hover:text-amber-600 transition">Início</a>
-          <a href="#produtos" class="hover:text-amber-600 transition"
-            >Sobre</a
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
           >
           <a href="#sobre" class="hover:text-amber-600 transition">Sobre</a>
           <a href="#produtos" class="hover:text-amber-600 transition"
@@ -174,8 +242,23 @@
           <a href="#servicos" class="hover:text-amber-600 transition"
             >Serviços</a
           >
-          <a href="#doacao" class="hover:text-amber-600 transition">Adoção</a>
           <a href="#contato" class="hover:text-amber-600 transition">Contato</a>
+          <div class="relative">
+            <button id="profileButton" class="profile-btn" type="button">
+              <span class="profile-icon">👤</span>
+              <span id="profileName" class="profile-name">Entrar</span>
+            </button>
+            <ul
+              id="profileDropdown"
+              class="profile-dropdown"
+              aria-label="Menu de perfil"
+            >
+              <li id="profileLinkItem"><a href="perfil.html">Meu Perfil</a></li>
+              <li id="loginLinkItem"><a href="cadastro.html">Login</a></li>
+              <li id="signupLinkItem"><a href="cadastro.html">Cadastro</a></li>
+              <li id="logoutLinkItem"><button type="button">Sair</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </nav>
@@ -216,34 +299,42 @@
           Produtos, serviços e muito carinho para cães, gatos, peixes e mais.
           Tudo em um só lugar!
         </p>
-          <div class="hero-buttons" style="display: inline-flex; gap: 14px; flex-wrap: wrap; margin-top: 32px;">
-            <a
-              href="#contato"
-              data-template-id="hero-cta"
-              class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
-              style="
-                background: rgb(245, 158, 11);
-                color: rgb(28, 25, 23);
-                font-weight: 700;
-                font-style: normal;
-                font-size: 16px;
-              "
-              >Fale Conosco</a
-            >
-            <a
-              href="produtos.html"
-              data-template-id="hero-cta"
-              class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
-              style="
-                background: rgb(245, 158, 11);
-                color: rgb(28, 25, 23);
-                font-weight: 700;
-                font-style: normal;
-                font-size: 16px;
-              "
-              >Explorar Produtos</a
-            >
-          </div>
+        <div
+          class="hero-buttons"
+          style="
+            display: inline-flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+          "
+        >
+          <a
+            href="index.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Voltar Página Inicial</a
+          >
+          <a
+            href="produtos.html"
+            data-template-id="hero-cta"
+            class="canva-button inline-flex px-8 py-3 rounded-full font-semibold text-lg shadow-lg hover:scale-105 transition-transform"
+            style="
+              background: rgb(245, 158, 11);
+              color: rgb(28, 25, 23);
+              font-weight: 700;
+              font-style: normal;
+              font-size: 16px;
+            "
+            >Explorar Produtos</a
+          >
+        </div>
       </div>
     </header>
     <header class="w-full h-[420px]" style="background-color: #c7c7c6">
@@ -280,10 +371,11 @@
               cursor: pointer;
             "
           >
-            <strong><ul>
-              <li><a href="produtos.html">Nossos Produtos</a></li>
-            </ul></strong>
-            
+            <strong
+              ><ul>
+                <li><a href="produtos.html">Nossos Produtos</a></li>
+              </ul></strong
+            >
           </button>
         </div>
 
@@ -300,20 +392,13 @@
     <main>
       <!-- Sobre -->
       <section id="sobre" class="py-20 px-6">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <img
-            data-template-id="about-img"
-            class="canva-image rounded-2xl shadow-xl w-full h-80 object-cover"
-            loading="lazy"
-            src="https://images.pexels.com/photos/6235233/pexels-photo-6235233.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-            alt="A veterinarian checks a German Shepherd's health using a stethoscope on a clinic table."
-          />
+        <div class="max-w-6xl mx-auto grid md:grid-cols-1 gap-12 items-center">
           <div>
             <h2
               data-template-id="about-title"
               class="canva-text heading-font text-3xl font-bold"
               style="
-                color: rgb(41, 37, 36);
+                color: rgb(180, 83, 9);
                 font-weight: 700;
                 font-style: normal;
                 font-size: 24px;
@@ -324,85 +409,500 @@
             <p
               data-template-id="about-text"
               class="canva-text mt-4 leading-relaxed text-gray-600"
-            style="text-align: justify;">
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
               Há mais de 10 anos cuidando dos pets de Recife com amor, dedicação
               e profissionalismo. Nossa equipe é apaixonada por animais e
               oferece o melhor em nutrição, saúde e bem-estar.
             </p>
-            <p data-template-id="about-text"
+            <p
+              data-template-id="about-text"
               class="canva-text mt-4 leading-relaxed text-gray-600"
-              style="text-align: justify;"
+              style="color: rgb(15, 15, 15); text-align: justify"
             >
-              O Cuidado Pet oferece produtos dos principais fabricantes do mercado. São mais de 100 marcas disponíveis, para tornar esse laço ainda mais especial! Tudo que os pets precisam a qualquer hora do dia...
+              O Cuidado Pet oferece produtos dos principais fabricantes do
+              mercado. São mais de 100 marcas disponíveis, para tornar esse laço
+              ainda mais especial! Tudo que os pets precisam a qualquer hora do dia.
             </p>
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;"
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
             >
-              Um dos principais lemas do Cuidado Pet é a conveniência. Por isso, o Pet Shop online está disponível 24h por dia.  Sempre que precisarem, os tutores podem contar com esse auxílio para cuidar da saúde e do conforto dos amigos
-              com patas. Os produtos e serviços do Pet Shop online refletem a paixão dos proprietários pelos animais de estimação. Aqui, eles 
-              recebem carinho e respeito. O catálogo tem itens de alta qualidade, à altura do amor que os pets merecem! 
-              Tudo isso de maneira organizada e acessível, facilitando a vida dos tutores.</p>
-              
-              <h2 style="font: bold black; align-items: center;">Cachorros: alimentos, medicamentos e outros itens</h2>
-  
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Os cães são verdadeiros companheiros! Eles precisam de alguns cuidados básicos, como a alimentação. Pensando 
-            nisso, há uma grande variedade de rações e petiscos para a dieta, incluindo opções de cuidado específico para 
-            determinadas raças e condições de saúde. Além de uma nutrição adequada, os cachorros precisam de medicamentos para tratar e prevenir doenças. Vale 
-            lembrar que todo remédio deve ser prescrito por um médico-veterinário. Isso é importante para preservar a 
-            qualidade de vida dos animais de estimação.</p>
-        
-            <h2 style="font: bold black; align-items: center;">Gatos: areias, brinquedos e outros produtos</h2>
-        
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Além de muitas comidinhas e remédios para felinos, o Pet Shop do Cuidado Pet  oferece diversos outros produtos para 
-            gato! Entre eles, há opções de areias e caixinhas higiênicas, que proporcionam mais conforto para o animal 
-            fazer as necessidades básicas. Você também pode deixar o dia a dia dos gatinhos mais feliz com brinquedos e outros acessórios, como os 
-            arranhadores. Esses itens estimulam a mente dos mascotes, promovendo a qualidade de vida e a longevidade dos 
-            pets.</p>
-        
-            <h2 style="font: bold black; align-items: center;">Diversidade de itens para outros pets</h2>
-  
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Além de produtos para cachorro e gato, o Pet Shop do Cuidado Pet  oferece itens para várias outras espécies. Você pode encontrar acessórios de qualidade para peixes, roedores, pássaros e alguns répteis.</p>
-  
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">O catálogo do Pet Shop tem itens de limpeza, alimentação e farmácia, além de casinhas e gaiolas para oferecer mais conforto aos mascotes. Como cada bichinho demanda um cuidado específico, recomenda-se buscar a orientação de um especialista para encontrar o produto adequado.</p>
-        
-            <h2 style="font: bold black; align-items: center;">Produtos para cuidar da casa e do jardim</h2>
-            <br>
-        
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">O conforto de todos os membros da família é muito importante. Por isso, o Pet Shop online do Cuidado Pet  disponibiliza uma série de artigos para deixar os lares ainda mais aconchegantes e protegidos, incluindo aromatizadores de ambientes e controladores de pragas.</p>
-  
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Caso você tenha uma piscina em casa, pode encontrar produtos para deixá-la limpa e adequada para a família toda se divertir. Para os apaixonados por jardinagem, também há muitos acessórios e diversas opções de sementes e adubos.</p>
-        
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Uma vantagem especial é a possibilidade de adquirir todos esses produtos com a opção de delivery do Pet Shop​ do Cuidado Pet . 
-            Assim, você recebe todas as suas compras no conforto da sua casa!</p>
-        
-            <h2 style="font: bold black; align-items: center;">Experimente as vantagens de comprar no Cuidado Pet !</h2>
-        
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">O cuidado e o respeito são essenciais na relação com os animais. Explore o Pet Shop online do Cuidado Pet  e encontre os melhores itens para os seus amigos com patas. Aqui, você adquire produtos de qualidade com diversas vantagens, 
-            como parcelamento em até 10x sem juros e desconto de 10% com a Assinatura Cuidado Pet !</p>
+              Um dos principais lemas do Cuidado Pet é a conveniência. Por isso,
+              o Pet Shop online está disponível 24h por dia. Sempre que
+              precisarem, os tutores podem contar com esse auxílio para cuidar
+              da saúde e do conforto dos amigos com patas. Os produtos e
+              serviços do Pet Shop online refletem a paixão dos proprietários
+              pelos animais de estimação. Aqui, eles recebem carinho e respeito.
+              O catálogo tem itens de alta qualidade, à altura do amor que os
+              pets merecem! Tudo isso de maneira organizada e acessível,
+              facilitando a vida dos tutores.
+            </p>
 
-            <p data-template-id="about-text"
-              class="canva-text mt-4 leading-relaxed text-gray-600 "
-              style="text-align: justify;">Vale lembrar que o bem-estar dos pets depende da qualidade dos produtos e dos cuidados que eles recebem. Escolha sempre opções seguras e adequadas para a saúde e as necessidades do seu amigo com patas.</p>
+            <h2 style="font: bold; align-items: center; color: rgb(15, 15, 15);">
+             <strong> Cachorros: alimentos, medicamentos e outros itens </strong></h2>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Os cães são verdadeiros companheiros! Eles precisam de alguns
+              cuidados básicos, como a alimentação. Pensando nisso, há uma
+              grande variedade de rações e petiscos para a dieta, incluindo
+              opções de cuidado específico para determinadas raças e condições
+              de saúde. Além de uma nutrição adequada, os cachorros precisam de
+              medicamentos para tratar e prevenir doenças. Vale lembrar que todo
+              remédio deve ser prescrito por um médico-veterinário. Isso é
+              importante para preservar a qualidade de vida dos animais de
+              estimação.
+            </p>
+
+            <h2 style="font: bold black; align-items: center">
+              <strong>Gatos: areias, brinquedos e outros produtos</strong></h2>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Além de muitas comidinhas e remédios para felinos, o Pet Shop do
+              Cuidado Pet oferece diversos outros produtos para gato! Entre
+              eles, há opções de areias e caixinhas higiênicas, que proporcionam
+              mais conforto para o animal fazer as necessidades básicas. Você
+              também pode deixar o dia a dia dos gatinhos mais feliz com
+              brinquedos e outros acessórios, como os arranhadores. Esses itens
+              estimulam a mente dos mascotes, promovendo a qualidade de vida e a
+              longevidade dos pets.
+            </p>
+
+            <h2 style="font: bold; align-items: center; color: rgb(15, 15, 15);">
+              <strong>Diversidade de itens para outros pets</strong>
+            </h2>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Além de produtos para cachorro e gato, o Pet Shop do Cuidado Pet
+              oferece itens para várias outras espécies. Você pode encontrar
+              acessórios de qualidade para peixes, roedores, pássaros e alguns
+              répteis.
+            </p>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              O catálogo do Pet Shop tem itens de limpeza, alimentação e
+              farmácia, além de casinhas e gaiolas para oferecer mais conforto
+              aos mascotes. Como cada bichinho demanda um cuidado específico,
+              recomenda-se buscar a orientação de um especialista para encontrar
+              o produto adequado.
+            </p>
+
+            <h2 style="font: bold; align-items: center; color: rgb(15, 15, 15);">
+              <strong>Produtos para cuidar da casa e do jardim</strong>
+            </h2>
+            <br />
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              O conforto de todos os membros da família é muito importante. Por isso, o Pet Shop online do Cuidado Pet disponibiliza uma série de artigos para deixar os lares ainda mais aconchegantes e
+              protegidos, incluindo aromatizadores de ambientes e controladores
+              de pragas.
+            </p>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Caso você tenha uma piscina em casa, pode encontrar produtos para
+              deixá-la limpa e adequada para a família toda se divertir. Para os
+              apaixonados por jardinagem, também há muitos acessórios e diversas
+              opções de sementes e adubos.
+            </p>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Uma vantagem especial é a possibilidade de adquirir todos esses
+              produtos com a opção de delivery do Pet Shop​ do Cuidado Pet .
+              Assim, você recebe todas as suas compras no conforto da sua casa!
+            </p>
+
+            <h2 style="font: bold black; align-items: center">
+              Experimente as vantagens de comprar no Cuidado Pet !
+            </h2>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              O cuidado e o respeito são essenciais na relação com os animais.
+              Explore o Pet Shop online do Cuidado Pet e encontre os melhores
+              itens para os seus amigos com patas. Aqui, você adquire produtos
+              de qualidade com diversas vantagens, como parcelamento em até 10x
+              sem juros e desconto de 10% com a Assinatura Cuidado Pet !
+            </p>
+
+            <p
+              data-template-id="about-text"
+              class="canva-text mt-4 leading-relaxed text-gray-600"
+              style="color: rgb(15, 15, 15); text-align: justify"
+            >
+              Vale lembrar que o bem-estar dos pets depende da qualidade dos
+              produtos e dos cuidados que eles recebem. Escolha sempre opções
+              seguras e adequadas para a saúde e as necessidades do seu amigo
+              com patas.
+            </p>
           </div>
         </div>
       </section>
+      <!-- Seção Equipe -->
+      <section id="equipe" class="py-20 px-6" style="background-color: #fffaf0">
+        <div class="max-w-6xl mx-auto text-center">
+          <h2 class="text-3xl font-bold mb-12" style="color: #b45309">
+            Nossa Equipe
+          </h2>
+
+          <!-- Equipe Veterinária -->
+          <h3 class="text-2xl font-semibold mb-6" style="color: #92400e">
+            Equipe Veterinária
+          </h3>
+          <div class="grid md:grid-cols-4 gap-8">
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/veterinario1.png"
+                  alt="Dra. Ana Souza"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">
+                  Dra. Ana Souza <br />Veterinária Clínica Geral<br />Especialidade: Consultas e Cirurgias
+                </h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamentoOnline.html?profissional=Dra.%20Ana%20Souza" class="agendar-btn">📅 Agendar Consulta</a>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/veterinario5.png"
+                  alt="Dr. Carlos Lima"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">
+                  Dr. Carlos Lima <br />Veterinário Especialista em Dermatologia
+                  Animal<br />Especialidade:
+                  Clínica e Diagnóstico
+                </h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamentoOnline.html?profissional=Dr.%20Carlos%20Lima" class="agendar-btn">📅 Agendar Consulta</a>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/veterinario3.png"
+                  alt="Dra. Júlia Mendes"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">
+                  Dra. Júlia Mendes<br />Veterinária Cirurgiã<br />Especialidade: Cirurgia e Internação
+                </h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamentoOnline.html?profissional=Dr.%20Julia%20Mendes" class="agendar-btn">📅 Agendar Consulta</a>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/veterinario2.png"
+                  alt="Dra. Júlia Mendes"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">
+                  Dra. Helena Menezes <br />Veterinária Clínica Geral <br />Especialidade: Cirurgia e Internação
+                </h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamentoOnline.html?profissional=Dra.%20Helena%20Menezes" class="agendar-btn">📅 Agendar Consulta</a>
+              </div>
+            </div>
+          </div> 
+
+          
+          <!-- Equipe Técnica -->
+          <h3 class="text-2xl font-semibold mt-16 mb-6" style="color: #92400e">
+            Equipe Técnica
+          </h3>
+          <div class="grid md:grid-cols-4 gap-8">
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/auxiliar1.png"
+                  alt="Mariana Alves"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Mariana Alves <br />Auxiliar de Veterinária, Clínica Geral e Emergência<br />Especialidade: Apoio Clínico</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/auxiliar2.png"
+                  alt="Mariana Alves"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Pedro Moraes <br />Auxiliar de Veterinária de Clínica Geral e Auxiliar de Veterinária  de Cirurgia e Internação<br />Especialidade: Apoio Clínico</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/auxiliar3.png"
+                  alt="Joana Cabral"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Joana Cabral <br />Auxiliar de Veterinária de Clínica Geral e Auxiliar de Veterinária  de Clínica e Diagnóstico<br />Especialidade: Apoio Clínico</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/auxiliar4.png"
+                  alt="Flavia Bezerra"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Flavia Bezerra <br />Auxiliar de Veterinária Clínica Geral e Auxiliar de Veterinária de  Consultas e Cirurgias<br />Especialidade: Apoio Clínico</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/auxiliar2.png"
+                  alt="Osorio Arlindo"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Osorio Arlindo <br />Auxiliar Administrativo  <br />Especialidade: Administração</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/administracao1.png"
+                  alt="Fabiana Ferreira"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Fabiana Ferreira <br />Auxiliar Administrativo  <br />Especialidade: Administração</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+            <div class="team-card">  
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/administracao2.png"
+                  alt="Fernanda Ferreira"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Fernanda Ferreira <br />Auxiliar Administrativo  <br />Especialidade: Administração</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="https://wa.me/5581999999902?" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Equipe Recepção -->
+          <h3 class="text-2xl font-semibold mt-16 mb-6" style="color: #92400e">
+            Equipe de Recepção
+          </h3>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/recepcionista1.png"
+                  alt="Laura Santos"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Laura Santos <br />Veterinária Clínica Geral <br />Recepcionista  <br />Especialidade: Atendimento ao Cliente.</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamento.html?profissional=AnaSouza" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+            
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/recepcionista2.png"
+                  alt="Laura Santos"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Andreza Souza <br />Veterinária Clínica Geral <br />Recepcionista  <br />Especialidade: Atendimento ao Cliente</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamento.html?profissional=AnaSouza" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/recepcionista4.png"
+                  alt="Laura Santos"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Laís Ferreira<br />Veterinária Clínica Geral <br />Recepcionista  <br />Especialidade: Atendimento ao Cliente da Clínica e Diagnóstico e  Cirurgia e Internação</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamento.html?profissional=AnaSouza" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/recepcionista3.png"
+                  alt="Pedro Nogueira"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Pedro Nogueira <br />Recepcionista <br /> Agendamento e Informações  <br />Especialidade: Atendimento ao Cliente  Cirurgia e Internação</h4>
+              </div>
+              <!-- Botão de agendamento -->
+              <div class="mt-4">
+                <a href="agendamento.html?profissional=HelenaMenezes" 
+                  class="agendar-btn">
+                  📅 Agendar Consulta
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Equipe Farmácia -->
+          <h3 class="text-2xl font-semibold mt-16 mb-6" style="color: #92400e">
+            Equipe da Farmácia
+          </h3>
+          <div class="grid md:grid-cols-3 gap-8">  
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/farmacia1.png"
+                  alt="Rafaela Costa"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Rafaela Costa <br />Recepcionista  de Balcão<br /> Técnico em Farmácia Veterinária  <br />Especialidade:  Controle de Medicamentos.</h4>
+              </div>
+            </div>
+            
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/farmacia2.png"
+                  alt="Beatriz Silva"2
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Beatriz Silva <br />Recepcionista  de Balcão<br /> Atendente de Balcão  <br />Especialidade: Atendimento e Vendas.</h4>
+              </div>
+            </div>
+
+            <div class="team-card">
+              <div class="team-img">
+                <img
+                  src="images/EQUIPE-PET/farmacia3.png"
+                  alt="Lucas Andrade"
+                  class="w-full h-48 object-cover rounded-lg mb-4"
+                />
+                <h4 class="font-bold text-lg">Lucas Andrade <br />Recepcionista de Balcão<br /> Atendente de Balcão <br />Especialidade: Apoio ao Cliente.</h4>
+              </div>
+            </div>  
+          </div>
+        
+      </section>
+
       <!-- Produtos -->
       <section
         id="produtos"
@@ -797,354 +1297,6 @@
           </div>
         </div>
       </section>
-      <!-- Planos Pet -->
-      <section
-        id="planos"
-        data-template-id="donation-section"
-        class="canva-section py-20 px-6"
-        style="background: rgb(241, 150, 200)"
-      >
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2
-              data-template-id="donation-title"
-              class="canva-text heading-font text-3xl font-bold"
-              style="
-                color: white;
-                font-weight: 700;
-                font-style: normal;
-                font-size: 24px;
-              "
-            >
-              Nossos Planos Pet
-            </h2>
-            <p
-              data-template-id="donation-text"
-              class="canva-text mt-4 leading-relaxed"
-              style="
-                color: white;
-                font-weight: 400;
-                font-style: normal;
-                font-size: 16px;
-              "
-            >
-              Temos vários peludinhos esperando um lar. Venha conhecer nossos
-              resgatados e dê a eles uma segunda chance. A adoção é gratuita e
-              inclui vacinas e castração.
-            </p>
-          </div>
-          <img
-            data-template-id="donation-img"
-            class="canva-image rounded-2xl shadow-xl w-full h-90 object-cover"
-            loading="lazy"
-            src="images/animals-planos.png"
-            alt="A woman lovingly cuddles her Shih Tzu puppy, wrapped in a warm blanket outdoors."
-          />
-        </div>
-        <br />
-        <div class="btn-container">
-          
-            <strong >Planos do Petshop</strong>
-          </button>
-        </div>
-
-        <div class="planos">
-          <div class="plano">
-            <h2 style="margin-bottom: 30px; font: white bold;">Plano Básico</h2>
-            <p>Banho e tosa simples. Com mensalidades mensais.</p>
-            <div class="preco">R$ 49,90</div>
-            <select onchange="mostrarPagamento(this)">
-              <option value="">Formas de pagamento</option>
-              <option value="pix">PIX à vista</option>
-              
-              <option value="cartao">Cartão de crédito (1x sem juros)</option>
-              <option value="cartao">Cartão de débito (1x sem juros)</option>
-              <option value="dinheiro">Dinheiro</option>
-            </select>
-            <div class="pagamento"></div>
-          </div>
-
-          <div class="plano">
-            <h2 style="margin-bottom: 30px; font: white bold;">Plano Premium</h2>
-            <p>Banho, tosa e hidratação</p>
-            <div class="preco">R$ 79,90</div>
-            <select onchange="mostrarPagamento(this)">
-              <option value="">Formas de pagamento</option>
-              <option value="pix">PIX à vista</option>
-              <option value="cartao">Cartão de crédito (3x sem juros)</option>
-              <option value="cartao">Cartão de débito (à vista)</option>
-              <option value="dinheiro">Dinheiro</option>
-            </select>
-            <div class="pagamento"></div>
-          </div>
-
-          <div class="plano">
-            <h2 style="margin-bottom: 30px; font: white bold;">Plano VIP</h2>
-            <p>Banho, tosa, hidratação e transporte</p>
-            <div class="preco">R$ 119,90</div>
-            <select onchange="mostrarPagamento(this)">
-              <option value="">Formas de pagamento</option>
-              <option value="pix">PIX à vista</option>
-              <option value="cartao">Cartão de crédito (4x sem juros)</option>
-              <option value="cartao">Cartão de débito (à vista)</option>
-              <option value="dinheiro">Dinheiro</option>
-            </select>
-            <div class="pagamento"></div>
-          </div>
-        </div>
-      </section>
-      <!-- Doação -->
-      <section
-        id="doacao"
-        data-template-id="donation-section"
-        class="canva-section py-20 px-6"
-        style="background: rgb(236, 253, 245)"
-      >
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2
-              data-template-id="donation-title"
-              class="canva-text heading-font text-3xl font-bold"
-              style="
-                color: rgb(6, 95, 70);
-                font-weight: 700;
-                font-style: normal;
-                font-size: 24px;
-              "
-            >
-              Adote um Amigo
-            </h2>
-            <p
-              data-template-id="donation-text"
-              class="canva-text mt-4 leading-relaxed"
-              style="
-                color: rgb(55, 65, 81);
-                font-weight: 400;
-                font-style: normal;
-                font-size: 16px;
-              "
-            >
-              Temos vários peludinhos esperando um lar. Venha conhecer nossos
-              resgatados e dê a eles uma segunda chance. A adoção é gratuita e
-              inclui vacinas e castração.
-            </p>
-          </div>
-          <img
-            data-template-id="donation-img"
-            class="canva-image rounded-2xl shadow-xl w-full h-80 object-cover"
-            loading="lazy"
-            src="https://images.pexels.com/photos/1378849/pexels-photo-1378849.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
-            alt="A woman lovingly cuddles her Shih Tzu puppy, wrapped in a warm blanket outdoors."
-          />
-        </div>
-        <br />
-        <div class="btn-container">
-          <button
-            id="btnAdotar"
-            style="
-              background: #eeb8d7;
-              color: #fff;
-              border: none;
-              padding: 10px 20px;
-              border-radius: 5px;
-              cursor: pointer;
-            "
-          >
-            <strong>Adote um Pet</strong>
-          </button>
-          <button
-            id="btnDoar"
-            style="
-              background: #eeb8d7;
-              color: #fff;
-              border: none;
-              padding: 10px 20px;
-              border-radius: 5px;
-              cursor: pointer;
-            "
-          >
-            <strong>Doe um Pet</strong>
-          </button>
-        </div>
-
-        <!-- Formulário de Adoção -->
-        <form id="formAdocao" class="form hidden">
-          <h2 style="align-items: center; color: black; font: bold">
-            <strong>Formulário para Adotar um Pet</strong>
-          </h2>
-
-          <label
-            >Nome completo:
-            <input type="text" id="adotNome" required />
-          </label>
-
-          <label
-            >Idade:
-            <input type="number" id="adotIdade" min="18" required />
-          </label>
-
-          <label
-            >Telefone:
-            <input type="tel" id="adotTelefone" required />
-          </label>
-
-          <label
-            >E-mail:
-            <input type="email" id="adotEmail" required />
-          </label>
-
-          <label
-            >Você possui outros animais?
-            <select id="adotOutros" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-
-          <label
-            >Tipo de animal:
-            <select id="adotAnimal" required>
-              <option value="">Selecione</option>
-              <option value="cachorro">Cachorro</option>
-              <option value="chinchila">Chinchila</option>
-              <option value="cobra">Cobra</option>
-              <option value="colho">Coelho</option>
-              <option value="coruja">Coruja</option>
-              <option value="gato">Gato</option>
-              <option value="furao">Furão</option>
-              <option value="hamster">Hamster</option>
-              <option value="furao">Furão</option>
-              <option value="gerbil">Gerbil</option>
-              <option value="passarinho">Passarinho</option>
-              <option value="peixe">Peixe</option>
-              <option value="porquinho">Porquinho da Índia</option>
-            </select>
-          </label>
-
-          <label
-            >O seu animal está com a vacinação em dia?
-            <select id="adotVacinacao" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-
-          <label
-            >O seu animal convive bem com outros animais?
-            <select id="adotOutrosAnimais" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-
-          <label
-            >Tipo de moradia:
-            <select id="adotMoradia" required>
-              <option value="">Selecione</option>
-              <option value="casa">Casa</option>
-              <option value="apartamento">Apartamento</option>
-            </select>
-          </label>
-
-          <label
-            >Motivo para adoção:
-            <textarea id="adotMotivo" rows="3" required></textarea>
-          </label>
-
-          <label
-            >Compromete-se com os cuidados (vacinas, alimentação, higiene)?
-            <select id="adotCompromisso" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-
-          <button type="submit">Enviar Formulário</button>
-        </form>
-
-        <!-- Formulário de Doação -->
-        <form id="formDoacao" class="form hidden">
-          <h2 style="align-items: center">
-            <strong>Formulário para Doar um Pet</strong>
-          </h2>
-
-          <label
-            >Seu nome:
-            <input type="text" id="doaNome" required />
-          </label>
-
-          <label
-            >Nome do animal:
-            <input type="text" id="doaPetNome" required />
-          </label>
-
-          <label
-            >Telefone:
-            <input type="tel" id="doaTelefone" required />
-          </label>
-
-          <label
-            >E-mail:
-            <input type="email" id="doaEmail" required />
-          </label>
-
-          <label
-            >Espécie:
-            <select id="doaEspecie" required>
-              <option value="">Selecione</option>
-              <option value="cachorro">Cachorro</option>
-              <option value="chinchila">Chinchila</option>
-              <option value="cobra">Cobra</option>
-              <option value="colho">Coelho</option>
-              <option value="coruja">Coruja</option>
-              <option value="gato">Gato</option>
-              <option value="furao">Furão</option>
-              <option value="hamster">Hamster</option>
-              <option value="furao">Furão</option>
-              <option value="gerbil">Gerbil</option>
-              <option value="passarinho">Passarinho</option>
-              <option value="peixe">Peixe</option>
-              <option value="porquinho">Porquinho da Índia</option>
-            </select>
-          </label>
-
-          <label
-            >Foto do animal que será doado:
-            <input type="file" id="doaFotoPet" accept="image/*" />
-          </label>
-
-          <label
-            >Idade aproximada do animal:
-            <input type="text" id="doaIdadePet" required />
-          </label>
-
-          <label
-            >O animal possui histórico de doenças?
-            <select id="doaDoencas" required>
-              <option value="">Selecione</option>
-              <option value="sim">Sim</option>
-              <option value="nao">Não</option>
-            </select>
-          </label>
-
-          <p style="align-items: center; font: 4px">
-            Ao doar um animal, você está tomando uma decisão responsável e
-            altruísta. Não deixe o animal sozinho. Não será gerado nenhum gasto
-            adicional para você. Apenas será responsavel em deixar o animal que
-            será doado em uma de nossas lojas, que o resto nós resolvemos.
-          </p>
-          <label
-            >Motivo da doação:
-            <textarea id="doaMotivo" rows="3" required></textarea>
-          </label>
-
-          <button type="submit">Enviar Formulário</button>
-        </form>
-      </section>
       <!-- Contato -->
       <section id="contato" class="py-20 px-6">
         <div class="max-w-2xl mx-auto">
@@ -1270,6 +1422,22 @@
         >
           © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
         </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: rgb(214, 211, 209);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
       </div>
     </footer>
     <script
@@ -1279,13 +1447,13 @@
     <script src="js/submenu.js"></script>
     <script src="js/adote-script.js"></script>
     <script src="js/planos.js"></script>
+    <script src="js/carousel.js"></script>
     <script
       src="/_sdk/0179d719c431a79e.data_sdk.js"
       integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
     ></script>
     <script>
       lucide.createIcons();
-
       // Data SDK init (write-only)
       const handler = { onDataChanged() {} };
       window.dataSdk.init(handler);
@@ -1318,6 +1486,59 @@
         } else {
           errorMsg.classList.remove("hidden");
         }
+      });
+
+      const form = document.getElementById("formAgendamento");
+      const listaAgendamentos = document.getElementById("listaAgendamentos");
+      const servicoSelect = document.getElementById("servico");
+      const tipoConsultaContainer = document.getElementById(
+        "tipoConsultaContainer",
+      );
+      const tipoConsultaSelect = document.getElementById("tipoConsulta");
+
+      // Mostrar/ocultar campo extra conforme serviço
+      servicoSelect.addEventListener("change", function () {
+        if (this.value === "Consulta") {
+          tipoConsultaContainer.style.display = "block";
+          tipoConsultaSelect.setAttribute("required", "required");
+        } else {
+          tipoConsultaContainer.style.display = "none";
+          tipoConsultaSelect.removeAttribute("required");
+          tipoConsultaSelect.value = "";
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nomeDono = document.getElementById("nomeDono").value.trim();
+        const nomePet = document.getElementById("nomePet").value.trim();
+        const servico = servicoSelect.value;
+        const tipoConsulta = tipoConsultaSelect.value;
+        const data = document.getElementById("data").value;
+        const hora = document.getElementById("hora").value;
+
+        if (!nomeDono || !nomePet || !servico || !data || !hora) {
+          alert("Por favor, preencha todos os campos obrigatórios.");
+          return;
+        }
+
+        if (servico === "Consulta" && !tipoConsulta) {
+          alert("Por favor, selecione o tipo de consulta.");
+          return;
+        }
+
+        const agendamentoDiv = document.createElement("div");
+        agendamentoDiv.classList.add("agendamento-item");
+        agendamentoDiv.innerHTML = `
+            <strong>${servico}${servico === "Consulta" ? " - " + tipoConsulta : ""}</strong>
+            <div>Dono: ${nomeDono} | Pet: ${nomePet}</div>
+            <div>Data: ${data} às ${hora}</div>
+        `;
+
+        listaAgendamentos.appendChild(agendamentoDiv);
+        form.reset();
+        tipoConsultaContainer.style.display = "none";
       });
     </script>
     <script>

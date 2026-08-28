@@ -300,6 +300,63 @@
         font-weight: 600;
       }
 
+
+      .shipping-box {
+        margin-top: 18px;
+        padding: 16px;
+        border: 1px solid #eadfd8;
+        border-radius: 16px;
+        background: #fffaf7;
+      }
+
+      .shipping-box h3 {
+        margin: 0 0 6px;
+        color: rgb(41, 37, 36);
+        font-size: 1.05rem;
+      }
+
+      .shipping-help {
+        margin: 0 0 12px;
+        color: rgb(87, 83, 78);
+        font-size: 0.9rem;
+      }
+
+      .shipping-box label {
+        display: block;
+        margin: 10px 0 5px;
+        color: rgb(41, 37, 36);
+        font-weight: 600;
+      }
+
+      .shipping-box select {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 10px 12px;
+        text-align: left;
+        box-sizing: border-box;
+      }
+
+      .frete-aviso {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f5f5f5;
+        color: #57534e;
+        font-size: 0.9rem;
+      }
+
+      .frete-aviso.sucesso {
+        background: #ecfdf5;
+        color: #065f46;
+        font-weight: 700;
+      }
+
+      .cart-checkout:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
       .toast {
         position: fixed;
         right: 24px;
@@ -337,6 +394,23 @@
     .hidden {
         display: none;
     }
+
+      /* Checkout modal styles — aligned with global theme */
+      .checkout-step h3 { margin: 0 0 8px; color: rgb(41,37,36); font-size: 1rem; }
+      .checkout-step div { margin-bottom: 8px; }
+      #checkout-modal-overlay .cart-modal { width: min(100%, 640px); padding: 18px; border-radius: 14px; background: #fffaf7; border: 1px solid #f0e6de; }
+      #checkout-modal-overlay input, #checkout-modal-overlay select {
+        width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #e6e6e6; box-sizing: border-box; background: #fff;
+      }
+      #checkout-modal-overlay label { font-weight: 600; display:block; margin-bottom:6px; color: rgb(41,37,36); }
+      #checkout-modal-overlay .checkout-step { padding: 12px; background: #fff; border-radius: 10px; border: 1px solid #f0e6de; }
+      #checkout-modal-overlay .hidden { display: none; }
+      #checkout-modal-overlay .error { color: #b91c1c; font-size: 0.9rem; }
+      #checkout-modal-overlay input.invalid { border-color: #b91c1c; box-shadow: 0 0 0 6px rgba(185,28,28,0.06); }
+      #checkout-modal-overlay input:focus { border-color: rgb(245,158,11); box-shadow: 0 0 0 6px rgba(245,158,11,0.08); }
+      #checkout-modal-overlay button { padding: 8px 14px; border-radius: 12px; }
+      #checkout-modal-overlay .primary-btn { background: rgb(245,158,11); color: #111; border: none; font-weight:700; }
+      #checkout-modal-overlay .muted-btn { background:#f3f4f6; color:#111; border:none; }
 
       #confirmacao {
         max-width: 400px;
@@ -414,6 +488,7 @@
     ></script>
   </head>
   <body
+    id="topo"
     data-template-id="__page-root"
     class="w-full min-h-screen"
     style="background: rgb(255, 250, 245)"
@@ -434,13 +509,16 @@
           "
           >🐾 Cuidado Pet</span
         >
-          <a href="index.html" class="hover:text-amber-600 transition"
-            >Início</a
+          <a href="#topo" class="hover:text-amber-600 transition"
+            >Início da Página</a
           >
           <a href="hotelzinho.html" class="hover:text-amber-600 transition"
             >Hotelzinho</a
           >
           <a href="agendamento.html" class="hover:text-amber-600 transition">Agendamento</a>
+          <a href="index.html" class="hover:text-amber-600 transition"
+            >Início</a
+          >
           <a href="perfil.html" class="hover:text-amber-600 transition">Perfil</a>
           <a href="#cart" class="hover:text-amber-600 transition" onclick="openCart()">
             <span id="cart-count">0</span> itens
@@ -456,21 +534,157 @@
           <button class="cart-close" onclick="closeCart()">Fechar</button>
         </div>
         <div id="cart-items" class="cart-items"></div>
+
+        <div class="shipping-box">
+          <h3>📦 Endereço de entrega</h3>
+          <p class="shipping-help">O frete é calculado automaticamente conforme a cidade e o bairro.</p>
+
+          <label for="frete-estado">Estado</label>
+          <select id="frete-estado">
+            <option value="pe" selected>Pernambuco (PE)</option>
+            <option value="outro">Outro estado</option>
+          </select>
+
+          <label for="frete-cidade">Cidade</label>
+          <select id="frete-cidade">
+            <option value="recife" selected>Recife</option>
+            <option value="olinda">Olinda</option>
+            <option value="jaboatao dos guararapes">Jaboatão dos Guararapes</option>
+            <option value="outra">Outra cidade de Pernambuco</option>
+          </select>
+
+          <label for="frete-bairro">Bairro</label>
+          <select id="frete-bairro">
+            <option value="">Selecione o bairro</option>
+          </select>
+
+          <label for="frete-cep">CEP</label>
+          <div style="display:flex; gap:8px; align-items:center">
+            <input id="frete-cep" type="text" placeholder="CEP" />
+            <button type="button" id="frete-buscar-cep">Buscar CEP</button>
+            <span id="frete-cep-msg" style="color:#444"></span>
+          </div>
+
+          <div id="frete-aviso" class="frete-aviso">Informe estado, cidade e bairro para calcular o frete.</div>
+        </div>
+
         <div class="cart-summary">
           <div>
             <span>Total itens:</span>
             <strong id="cart-count-modal">0</strong>
           </div>
           <div>
-            <span>Frete total:</span>
-            <strong>R$ <span id="cart-shipping">0.00</span></strong>
+            <span>Frete:</span>
+            <strong>R$ <span id="cart-shipping">0,00</span></strong>
           </div>
           <div>
             <span>Total compra:</span>
-            <strong>R$ <span id="modal-total">0.00</span></strong>
+            <strong>R$ <span id="modal-total">0,00</span></strong>
           </div>
         </div>
         <button class="cart-checkout" onclick="checkoutCart()">Finalizar Compra</button>
+      </div>
+    </div>
+    <!-- Checkout modal (steps: login/signup -> endereços -> pagamento) -->
+    <div id="checkout-modal-overlay" class="cart-overlay hidden" onclick="closeCheckout(event)">
+      <div class="cart-modal" onclick="event.stopPropagation()">
+        <div class="cart-modal-header">
+          <h2>Finalizar Compra</h2>
+          <button class="cart-close" onclick="closeCheckout()">Fechar</button>
+        </div>
+
+        <div id="checkout-steps">
+          <!-- Step 1: Login / Cadastro -->
+          <div id="checkout-step-login" class="checkout-step">
+            <h3>Entrar ou criar conta</h3>
+            <div id="checkout-login-box">
+              <div>
+                <label>Email</label>
+                <input id="checkout-login-email" type="email" />
+              </div>
+              <div>
+                <label>Senha</label>
+                <input id="checkout-login-senha" type="password" />
+              </div>
+              <div id="checkout-login-msg" style="color:red"></div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button type="button" onclick="checkoutHandleLogin()">Entrar</button>
+                <button type="button" onclick="showSignupFromCheckout()">Criar conta</button>
+              </div>
+            </div>
+
+            <div id="checkout-signup-box" style="display:none;margin-top:12px">
+              <h4>Cadastro rápido</h4>
+              <div>
+                <input id="checkout-cad-nome" placeholder="Nome completo" />
+              </div>
+              <div>
+                <input id="checkout-cad-email" placeholder="Email" />
+              </div>
+              <div>
+                <input id="checkout-cad-senha" type="password" placeholder="Senha" />
+              </div>
+              <div id="checkout-cad-msg" style="color:red"></div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button type="button" onclick="checkoutHandleSignup()">Cadastrar</button>
+                <button type="button" onclick="showLoginFromCheckout()">Voltar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Endereços -->
+          <div id="checkout-step-address" class="checkout-step hidden">
+            <h3>Confirmar endereços</h3>
+            <p>Endereço de entrega</p>
+            <div>
+              <input id="checkout-del-endereco" placeholder="Endereço" />
+              <input id="checkout-del-numero" placeholder="Número" />
+              <input id="checkout-del-complemento" placeholder="Complemento" />
+              <input id="checkout-del-bairro" placeholder="Bairro" />
+              <input id="checkout-del-cidade" placeholder="Cidade" />
+              <input id="checkout-del-estado" placeholder="Estado" />
+              <input id="checkout-del-cep" placeholder="CEP" />
+            </div>
+            <div style="margin-top:8px">
+              <label><input id="checkout-same-billing" type="checkbox" checked /> Endereço de cobrança igual ao de entrega</label>
+            </div>
+            <div id="checkout-billing" style="margin-top:8px;display:none">
+              <p>Endereço de cobrança</p>
+              <input id="checkout-bill-endereco" placeholder="Endereço" />
+              <input id="checkout-bill-numero" placeholder="Número" />
+              <input id="checkout-bill-complemento" placeholder="Complemento" />
+              <input id="checkout-bill-bairro" placeholder="Bairro" />
+              <input id="checkout-bill-cidade" placeholder="Cidade" />
+              <input id="checkout-bill-estado" placeholder="Estado" />
+              <input id="checkout-bill-cep" placeholder="CEP" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button type="button" onclick="checkoutBackToLogin()">Voltar</button>
+              <button type="button" onclick="checkoutConfirmAddresses()">Confirmar endereços</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Pagamento -->
+          <div id="checkout-step-payment" class="checkout-step hidden">
+            <h3>Dados de pagamento</h3>
+            <div>
+              <label>Nome no cartão</label>
+              <input id="checkout-card-name" />
+            </div>
+            <div>
+              <label>Número do cartão</label>
+              <input id="checkout-card-number" />
+            </div>
+            <div style="display:flex;gap:8px">
+              <div><label>Validade</label><input id="checkout-card-expiry" placeholder="MM/AA" /></div>
+              <div><label>CVC</label><input id="checkout-card-cvc" /></div>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button type="button" onclick="checkoutBackToAddress()">Voltar</button>
+              <button type="button" onclick="checkoutFinalize()">Finalizar pagamento</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <!-- Hero -->
@@ -589,12 +803,13 @@
             ">Produtos em Destaque</h2>
         <div class="grid sm:grid-cols-2 gap-8 max-w-6xl mx-auto">
           <div class="produto-card">
-            <img src="images/DESTAQUES/Tigelas duplas para animais de estimação.jpg" alt="Tigelas duplas para animais">
+            <img src="images/DESTAQUES/comedouro-caes.png" alt="Comedouro Pet Mdf Tijela Dupla 400ml">
             <div class="produto-info">
-              <h3>Tigelas Duplas para Animais</h3>
-              <p>Conjunto com tigelas para água e ração em aço inoxidável.</p>
-              <p class="price">R$ 89,90</p>
+              <h3>Comedouro Pet Mdf </h3>
+              <p>Comedouro Pet Mdf Tijela Dupla 400ml.</p>
+              <p class="price">R$ 45,90</p>
               <p>Frete: R$ 12,00</p>
+              <p>Retire grátis após 2h ao confirmar pagamento no nosso Ponto de Entrega Cuidado Pet.</p>
               <ul class="product-features">
                 <li>Ideal para cães e gatos</li>
                 <li>Material durável e fácil de limpar</li>
@@ -607,12 +822,52 @@
             </div>
           </div>
           <div class="produto-card">
+            <img src="images/DESTAQUES/Tigelas duplas para animais de estimação.jpg" alt="Tigelas duplas para animais">
+            <div class="produto-info">
+              <h3>Tigelas Duplas para Animais</h3>
+              <p>Conjunto com tigelas para água e ração em aço inoxidável.</p>
+              <p class="price">R$ 89,90</p>
+              <p>Frete: R$ 12,00</p>
+              <p>Retire grátis após 2h ao confirmar pagamento no nosso Ponto de Entrega Cuidado Pet.</p>
+              <ul class="product-features">
+                <li>Ideal para cães e gatos</li>
+                <li>Material durável e fácil de limpar</li>
+                <li>Base antiderrapante</li>
+              </ul>
+              <div class="product-footer">
+                <button class="buy-now" onclick="buyNow('Tigelas Duplas para Animais', 89.90, 12)">Comprar Agora</button>
+                <button class="add-cart" onclick="addToCart('Tigelas Duplas para Animais', 89.90, 12)">Continuar Comprando</button>
+              </div>
+            </div>
+          </div>
+          <div class="produto-card">
+            <img src="images/PRODUTOS/racao-caes5.png" alt="Ração Seca Magnus Premium Carne Cão Adulto 15kg">
+            <div class="produto-info">
+              <h3>Ração Seca Magnus Premium Carne Cão Adulto 15kg</h3>
+              <p>Ração com 21% de proteína bruta para nutrição completa do seu cão. Contém 1,5% de cálcio que fortalece ossos e dentes.</p>
+              <p class="price">R$ 135,90</p>
+              <p>Frete: R$ 12,00</p>
+              <p>Retire grátis após 2h ao confirmar pagamento no nosso Ponto de Entrega Cuidado Pet.</p>
+              <ul class="product-features">
+                <li>Ideal para cães</li>
+                <li>Alimento seco prolonga a durabilidade e evita o crescimento de fungos.</li>
+                <li>Rico em minerais essenciais como fósforo, potássio e ferro.</li>
+                <li>Ajuda na saúde da pelagem, pele e unhas.</li>
+              </ul>
+              <div class="product-footer">
+                <button class="buy-now" onclick="buyNow('Ração Seca Magnus Premium Carne Cão Adulto 15kg', 135.90, 12)">Comprar Agora</button>
+                <button class="add-cart" onclick="addToCart('Ração Seca Magnus Premium Carne Cão Adulto 15kg', 135.90, 12)">Continuar Comprando</button>
+              </div>
+            </div>
+          </div>
+          <div class="produto-card">
             <img src="images/DESTAQUES/Almofada premium para assento de carro para cães - gatos com bolsa suspensa.jpg" alt="Almofada premium para assento de carro para cães/gatos">
             <div class="produto-info">
               <h3>Almofada Premium para Assento</h3>
               <p>Assento para carro com capa à prova d'água para maior conforto.</p>
               <p class="price">R$ 99,90</p>
               <p>Frete: R$ 15,00</p>
+              <p>Retire grátis após 2h ao confirmar pagamento no nosso Ponto de Entrega Cuidado Pet.</p>
               <ul class="product-features">
                 <li>Protege o banco do carro</li>
                 <li>Fácil de instalar e limpar</li>
@@ -897,14 +1152,14 @@
     <footer
       data-template-id="footer-section"
       class="canva-footer py-8 px-6"
-      style="background: rgb(41, 37, 36)"
+      style="background: rgb(41, 37, 36); color: white;"
     >
       <div class="max-w-6xl mx-auto text-center">
         <p
           data-template-id="footer-text"
           class="canva-text text-sm"
           style="
-            color: rgb(214, 211, 209);
+            color: white;
             font-weight: 400;
             font-style: normal;
             font-size: 16px;
@@ -912,6 +1167,22 @@
         >
           © 2015 Cuidado Pet • Recife, PE • Feito com 🐾 e amor
         </p>
+        <div class="footer-content">
+          <div
+            style="
+              color: white;
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+            class="footer-section"
+          >
+            <h3>Contato</h3>
+            <p><i class="fas fa-phone"></i> (81) 99999-9999</p>
+            <p><i class="fas fa-mobile-alt"></i> Entregas: (81) 88888-8888</p>
+            <p><i class="fas fa-envelope"></i> contato@cuidadopet.com</p>
+          </div>
+        </div>
       </div>
     </footer>
     <script

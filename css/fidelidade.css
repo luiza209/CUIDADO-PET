@@ -1,0 +1,1113 @@
+/* =========================================================
+   CUIDADO PET - PLANO FIDELIDADE
+   fidelidade.css
+========================================================= */
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fffaf5;
+  color: #292524;
+  line-height: 1.6;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+}
+
+.logo {
+  color: #b45309;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu a {
+  color: #44403c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.menu a:hover {
+  color: #d97706;
+  transform: translateY(-1px);
+}
+
+.menu a.active {
+  color: #d97706;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 40px 0 70px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.fidelidade-hero {
+  min-height: 420px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 60px;
+
+  border-radius: 28px;
+
+  background: linear-gradient(135deg, #fef3c7, #fde68a, #fed7aa);
+
+  box-shadow: 0 15px 45px rgba(120, 53, 15, 0.12);
+
+  margin-bottom: 30px;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.badge {
+  display: inline-block;
+
+  padding: 8px 16px;
+
+  background: #fff;
+  color: #b45309;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  margin-bottom: 18px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.hero-content h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1;
+
+  color: #451a03;
+
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  max-width: 650px;
+
+  font-size: 18px;
+  color: #57534e;
+
+  margin-bottom: 30px;
+}
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.btn-primary,
+.btn-confirmar {
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-primary {
+  background: #d97706;
+  color: white;
+
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.25);
+}
+
+.btn-primary:hover {
+  background: #b45309;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(217, 119, 6, 0.3);
+}
+
+.btn-confirmar {
+  width: 100%;
+
+  background: #16a34a;
+  color: white;
+
+  margin-top: 25px;
+}
+
+.btn-confirmar:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+  background: #ffffff;
+
+  border: 1px solid #eee7df;
+
+  border-radius: 22px;
+
+  padding: 30px;
+
+  margin-bottom: 30px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================================
+   STATUS DO PLANO
+========================================================= */
+
+.status-plano {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.status-label {
+  color: #a16207;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.status-plano h2 {
+  font-size: 26px;
+  margin: 5px 0;
+}
+
+.status-plano p {
+  color: #78716c;
+}
+
+.status-badge {
+  display: inline-flex;
+
+  padding: 8px 16px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  background: #f5f5f4;
+  color: #78716c;
+}
+
+.status-badge.ativo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* =========================================================
+   BENEFÍCIOS
+========================================================= */
+
+.beneficios {
+  margin: 50px 0;
+}
+
+.beneficios > h2 {
+  text-align: center;
+
+  font-size: 30px;
+
+  margin-bottom: 30px;
+
+  color: #451a03;
+}
+
+.beneficios-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+.beneficio-card {
+  background: #ffffff;
+
+  border: 1px solid #eee7df;
+
+  border-radius: 20px;
+
+  padding: 25px;
+
+  text-align: center;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.beneficio-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.beneficio-icon {
+  width: 58px;
+  height: 58px;
+
+  margin: 0 auto 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #fef3c7;
+
+  font-size: 27px;
+}
+
+.beneficio-card h3 {
+  font-size: 18px;
+
+  margin-bottom: 10px;
+
+  color: #44403c;
+}
+
+.beneficio-card p {
+  font-size: 14px;
+
+  color: #78716c;
+}
+
+/* =========================================================
+   TÍTULOS DE SEÇÃO
+========================================================= */
+
+.section-title {
+  margin-bottom: 25px;
+}
+
+.section-title > span {
+  display: block;
+
+  color: #b45309;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 5px;
+}
+
+.section-title h2 {
+  font-size: 28px;
+
+  color: #292524;
+
+  margin-bottom: 7px;
+}
+
+.section-title p {
+  color: #78716c;
+}
+
+/* =========================================================
+   PRODUTOS
+========================================================= */
+
+.produtos-section {
+  margin: 55px 0;
+}
+
+.produtos-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 22px;
+}
+
+.produto-card {
+  position: relative;
+
+  overflow: hidden;
+
+  background: white;
+
+  border: 1px solid #eee7df;
+
+  border-radius: 20px;
+
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.produto-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.09);
+}
+
+.produto-card img {
+  width: 100%;
+  height: 190px;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+.produto-info {
+  padding: 18px;
+}
+
+.produto-info h3 {
+  font-size: 17px;
+
+  margin-bottom: 8px;
+}
+
+.produto-info p {
+  color: #78716c;
+
+  font-size: 14px;
+
+  margin-bottom: 10px;
+}
+
+.preco-normal {
+  color: #78716c;
+
+  font-size: 14px;
+
+  text-decoration: line-through;
+}
+
+.preco-fidelidade {
+  color: #15803d;
+
+  font-size: 22px;
+
+  font-weight: 800;
+}
+
+.preco-normal-sem-desconto {
+  color: #292524;
+
+  font-size: 22px;
+
+  font-weight: 800;
+}
+
+.desconto-badge {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: #16a34a;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.produto-card button {
+  width: 100%;
+
+  border: none;
+
+  padding: 11px;
+
+  border-radius: 10px;
+
+  margin-top: 10px;
+
+  background: #d97706;
+  color: white;
+
+  font-weight: 700;
+}
+
+.produto-card button:hover {
+  background: #b45309;
+}
+
+/* =========================================================
+   OPÇÕES DE COMPRA
+========================================================= */
+
+.opcoes-compra {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+.opcao-compra {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  text-align: left;
+
+  gap: 8px;
+
+  padding: 25px;
+
+  background: #fffbeb;
+
+  border: 2px solid #fde68a;
+
+  border-radius: 18px;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.opcao-compra:hover {
+  border-color: #d97706;
+
+  transform: translateY(-3px);
+}
+
+.opcao-icon {
+  font-size: 30px;
+}
+
+.opcao-compra strong {
+  font-size: 18px;
+
+  color: #451a03;
+}
+
+.opcao-compra small {
+  color: #78716c;
+}
+
+/* =========================================================
+   COMPRAS ANTIGAS
+========================================================= */
+
+.compras-lista {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.compra-antiga {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  border: 1px solid #e7e5e4;
+
+  border-radius: 16px;
+
+  background: #fafaf9;
+}
+
+.compra-antiga h3 {
+  margin-bottom: 5px;
+}
+
+.compra-antiga p {
+  color: #78716c;
+
+  font-size: 14px;
+}
+
+.compra-antiga button {
+  border: none;
+
+  background: #d97706;
+  color: white;
+
+  padding: 10px 15px;
+
+  border-radius: 9px;
+
+  font-weight: 700;
+}
+
+/* =========================================================
+   FREQUÊNCIA
+========================================================= */
+
+.frequencias {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+}
+
+.frequencia-option {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 20px;
+
+  border: 2px solid #e7e5e4;
+
+  border-radius: 15px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.frequencia-option:hover {
+  border-color: #f59e0b;
+
+  background: #fffbeb;
+}
+
+.frequencia-option input {
+  margin-top: 4px;
+
+  accent-color: #d97706;
+}
+
+.frequencia-option strong {
+  display: block;
+
+  color: #292524;
+
+  margin-bottom: 4px;
+}
+
+.frequencia-option small {
+  display: block;
+
+  color: #78716c;
+}
+
+/* =========================================================
+   PAGAMENTOS
+========================================================= */
+
+.pagamentos {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+}
+
+.pagamento-option {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 20px;
+
+  border: 2px solid #e7e5e4;
+
+  border-radius: 15px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.pagamento-option:hover {
+  border-color: #f59e0b;
+
+  background: #fffbeb;
+}
+
+.pagamento-option input {
+  accent-color: #d97706;
+}
+
+.pagamento-icon {
+  font-size: 24px;
+}
+
+.pagamento-option strong {
+  display: block;
+}
+
+.pagamento-option small {
+  display: block;
+
+  color: #78716c;
+
+  font-size: 12px;
+}
+
+/* =========================================================
+   PARCELAMENTO
+========================================================= */
+
+.parcelamento {
+  margin-top: 25px;
+
+  padding: 20px;
+
+  background: #fafaf9;
+
+  border-radius: 15px;
+}
+
+.parcelamento label {
+  display: block;
+
+  font-weight: 700;
+
+  margin-bottom: 8px;
+}
+
+.parcelamento select {
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px solid #d6d3d1;
+
+  border-radius: 10px;
+
+  background: white;
+}
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.resumo-produtos {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+.resumo-item {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 15px;
+
+  background: #fafaf9;
+
+  border-radius: 12px;
+}
+
+.resumo-item span {
+  color: #57534e;
+}
+
+.resumo-item strong {
+  color: #292524;
+}
+
+.resumo-valores {
+  border-top: 1px solid #e7e5e4;
+
+  padding-top: 20px;
+}
+
+.resumo-valores > div {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 8px 0;
+}
+
+.resumo-valores .total {
+  border-top: 2px solid #e7e5e4;
+
+  margin-top: 10px;
+  padding-top: 15px;
+
+  font-size: 22px;
+}
+
+.resumo-valores .total strong {
+  color: #15803d;
+}
+
+.proxima-compra {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 20px;
+
+  padding: 18px;
+
+  background: #fef3c7;
+
+  border-radius: 14px;
+}
+
+.proxima-compra span {
+  font-weight: 600;
+}
+
+.proxima-compra strong {
+  color: #92400e;
+}
+
+/* =========================================================
+   MINHA FIDELIDADE
+========================================================= */
+
+.fidelidade-info-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 15px;
+}
+
+.info-box {
+  padding: 20px;
+
+  background: #fafaf9;
+
+  border-radius: 14px;
+}
+
+.info-box span {
+  display: block;
+
+  color: #78716c;
+
+  font-size: 13px;
+
+  margin-bottom: 5px;
+}
+
+.info-box strong {
+  font-size: 18px;
+}
+
+/* =========================================================
+   AÇÕES
+========================================================= */
+
+.acoes-fidelidade {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+.acoes-fidelidade button {
+  border: none;
+
+  padding: 11px 16px;
+
+  border-radius: 10px;
+
+  background: #fef3c7;
+
+  color: #92400e;
+
+  font-weight: 700;
+}
+
+.acoes-fidelidade button:hover {
+  background: #fde68a;
+}
+
+.acoes-fidelidade .btn-cancelar {
+  background: #fee2e2;
+
+  color: #991b1b;
+}
+
+.acoes-fidelidade .btn-cancelar:hover {
+  background: #fecaca;
+}
+
+/* =========================================================
+   CLASSE HIDDEN
+========================================================= */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.mensagem-vazia {
+  width: 100%;
+
+  padding: 40px;
+
+  text-align: center;
+
+  background: #fafaf9;
+
+  border-radius: 18px;
+
+  color: #78716c;
+}
+
+.mensagem-sucesso {
+  padding: 15px;
+
+  margin-bottom: 20px;
+
+  border-radius: 12px;
+
+  background: #dcfce7;
+
+  color: #166534;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.footer {
+  padding: 35px 20px;
+
+  text-align: center;
+
+  background: #451a03;
+
+  color: #fef3c7;
+}
+
+.footer p {
+  margin: 5px 0;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .beneficios-grid,
+  .produtos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fidelidade-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .frequencias,
+  .pagamentos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    flex-direction: column;
+
+    padding: 15px 0;
+  }
+
+  .menu {
+    width: 100%;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px 18px;
+  }
+
+  .fidelidade-hero {
+    padding: 35px 25px;
+
+    min-height: 360px;
+
+    border-radius: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .beneficios-grid,
+  .produtos-grid,
+  .opcoes-compra {
+    grid-template-columns: 1fr;
+  }
+
+  .status-plano {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .compra-antiga {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .compra-antiga button {
+    width: 100%;
+  }
+
+  .fidelidade-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 94%;
+  }
+
+  .menu a {
+    font-size: 13px;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .beneficios > h2 {
+    font-size: 25px;
+  }
+
+  .section-title h2 {
+    font-size: 24px;
+  }
+}
